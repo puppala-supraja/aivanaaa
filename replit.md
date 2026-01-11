@@ -1,8 +1,8 @@
-# NexaTech Solutions Website
+# vanaaAI technologies Website
 
 ## Overview
 
-NexaTech Solutions is a professional software company website built as a full-stack React application. The site showcases services including custom app development, web design, and AI chatbot solutions. It features a modern, responsive design inspired by companies like Stripe, Vercel, and Linear with clean typography, strategic photography, and subtle animations.
+vanaaAI technologies is a professional software company website built as a full-stack React application. The site showcases services including custom app development, web design, and AI chatbot solutions. It features a modern, responsive design inspired by companies like Stripe, Vercel, and Linear with clean typography, strategic photography, and subtle animations.
 
 ## User Preferences
 

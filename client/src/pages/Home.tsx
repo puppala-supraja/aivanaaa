@@ -93,28 +93,35 @@ function Header() {
               <Code className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className={`font-bold text-xl ${isScrolled ? "text-foreground" : "text-white"}`}>
-              NexaTech
+              vanaaAI technologies
             </span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             {[
-              { label: "Services", id: "services" },
-              { label: "Solutions", id: "solutions" },
-              { label: "Process", id: "process" },
-              { label: "About", id: "about" },
-              { label: "Contact", id: "contact" },
+              { label: "Services", id: "services", description: "App Development, Web Design & AI Chatbots" },
+              { label: "Solutions", id: "solutions", description: "Enterprise-grade software solutions" },
+              { label: "Process", id: "process", description: "Discovery, Design, Development & Launch" },
+              { label: "About", id: "about", description: "Our story and client testimonials" },
+              { label: "Contact", id: "contact", description: "Get in touch with our team" },
             ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-colors hover:opacity-80 ${
-                  isScrolled ? "text-foreground" : "text-white/90"
-                }`}
-                data-testid={`link-nav-${item.id}`}
-              >
-                {item.label}
-              </button>
+              <div key={item.id} className="relative group">
+                <button
+                  onClick={() => scrollToSection(item.id)}
+                  className={`text-sm font-medium transition-colors hover:opacity-80 py-2 ${
+                    isScrolled ? "text-foreground" : "text-white/90"
+                  }`}
+                  data-testid={`link-nav-${item.id}`}
+                >
+                  {item.label}
+                </button>
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                  <div className="bg-background border border-border rounded-md shadow-lg px-4 py-3 whitespace-nowrap">
+                    <p className="text-xs font-medium text-foreground">{item.label}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{item.description}</p>
+                  </div>
+                </div>
+              </div>
             ))}
           </nav>
 
@@ -597,7 +604,7 @@ function AboutSection() {
                 Building Tomorrow's Technology Today
               </h2>
               <p className="text-muted-foreground text-lg mb-6">
-                NexaTech Solutions is a forward-thinking software company dedicated to helping businesses 
+                vanaaAI technologies is a forward-thinking software company dedicated to helping businesses 
                 thrive in the digital age. Our team of expert developers, designers, and strategists work 
                 together to deliver innovative solutions that make a real impact.
               </p>
@@ -626,7 +633,7 @@ function AboutSection() {
 function TestimonialsSection() {
   const testimonials = [
     {
-      quote: "NexaTech transformed our outdated systems into a modern, efficient platform. Their expertise and professionalism exceeded our expectations.",
+      quote: "vanaaAI technologies transformed our outdated systems into a modern, efficient platform. Their expertise and professionalism exceeded our expectations.",
       author: "Sarah Johnson",
       role: "CEO, TechStart Inc.",
       avatar: "SJ",
@@ -966,7 +973,7 @@ function Footer() {
               <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
                 <Code className="w-5 h-5 text-primary-foreground" />
               </div>
-              <span className="font-bold text-xl">NexaTech</span>
+              <span className="font-bold text-xl">vanaaAI</span>
             </div>
             <p className="text-background/70 mb-4 max-w-md">
               Transforming businesses through innovative software solutions. 
@@ -997,7 +1004,7 @@ function Footer() {
 
         <div className="border-t border-background/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-background/60 text-sm">
-            2025 NexaTech Solutions. All rights reserved.
+            2025 vanaaAI technologies. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-background/60 text-sm">
             <span>Privacy Policy</span>
