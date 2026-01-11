@@ -222,7 +222,7 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <span className="inline-block px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white/90 text-sm font-medium mb-6">
-            Transforming Ideas into Digital Reality
+            Trusted by 500+ Enterprises Worldwide
           </span>
         </motion.div>
 
@@ -232,10 +232,10 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Build the Future with
+          Your Partner for
           <br />
           <span className="text-primary-foreground bg-primary px-4 py-1 rounded-md inline-block mt-2">
-            Innovative Software
+            Digital Transformation
           </span>
         </motion.h1>
 
@@ -243,35 +243,55 @@ function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10"
+          className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8"
         >
-          We deliver cutting-edge solutions in app development, web design, and AI-powered 
-          chatbots that transform businesses and elevate user experiences.
+          Independent, objective, actionable technology solutions. 
+          From AI-powered platforms to enterprise applications, we help leaders drive better business outcomes.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="flex flex-wrap items-center justify-center gap-8 mb-10 text-white/70 text-sm"
+        >
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold text-white">500+</span>
+            <span>Enterprise Clients</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold text-white">98%</span>
+            <span>Client Satisfaction</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold text-white">50+</span>
+            <span>Technology Experts</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Button 
             size="lg" 
             onClick={() => scrollToSection("contact")}
-            className="min-w-[180px]"
+            className="min-w-[200px]"
             data-testid="button-hero-start"
           >
-            Start Your Project
+            Talk to an Expert
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
           <Button 
             size="lg" 
             variant="outline" 
             onClick={() => scrollToSection("services")}
-            className="min-w-[180px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+            className="min-w-[200px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
             data-testid="button-hero-services"
           >
-            Explore Services
+            View Our Solutions
           </Button>
         </motion.div>
       </motion.div>
@@ -298,24 +318,33 @@ function ServicesSection() {
   const services = [
     {
       icon: Smartphone,
-      title: "App Development",
-      description: "Native and cross-platform mobile applications that deliver seamless experiences across iOS and Android devices.",
+      title: "Application Advisory",
+      subtitle: "Mobile & Enterprise Apps",
+      description: "Strategic guidance and development of mission-critical applications that drive operational efficiency and customer engagement.",
       image: appDevImage,
-      features: ["Native iOS & Android", "Cross-platform Solutions", "UI/UX Excellence"],
+      metric: "40%",
+      metricLabel: "Faster time-to-market",
+      features: ["Platform Strategy Assessment", "Architecture Review", "Performance Optimization"],
     },
     {
       icon: Monitor,
-      title: "Web Design",
-      description: "Stunning, responsive websites and web applications that captivate visitors and drive conversions.",
+      title: "Digital Experience",
+      subtitle: "Web & Platform Design",
+      description: "End-to-end digital transformation services that modernize your web presence and create compelling user experiences.",
       image: webDesignImage,
-      features: ["Responsive Design", "Modern Frameworks", "SEO Optimized"],
+      metric: "65%",
+      metricLabel: "Increase in conversions",
+      features: ["UX Maturity Assessment", "Design System Strategy", "Accessibility Compliance"],
     },
     {
       icon: Bot,
-      title: "AI Chatbots",
-      description: "Intelligent conversational AI that automates customer support and enhances user engagement 24/7.",
+      title: "AI & Automation",
+      subtitle: "Intelligent Solutions",
+      description: "Harness the power of AI to automate processes, enhance decision-making, and deliver personalized customer experiences at scale.",
       image: aiChatbotImage,
-      features: ["Natural Language", "24/7 Availability", "Smart Integration"],
+      metric: "70%",
+      metricLabel: "Reduction in support costs",
+      features: ["AI Readiness Assessment", "Chatbot Implementation", "Process Automation"],
     },
   ];
 
@@ -324,12 +353,12 @@ function ServicesSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Services</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Advisory Pillars</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Solutions That Drive Growth
+              Enabling Faster, Smarter Business Decisions
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              From concept to deployment, we deliver end-to-end solutions tailored to your unique business needs.
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              Our expert guidance helps you assess current performance, identify gaps, implement best practices, and achieve measurable business outcomes.
             </p>
           </div>
         </AnimatedSection>
@@ -351,15 +380,20 @@ function ServicesSection() {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-4 left-4">
+                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                       <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
                         <service.icon className="w-6 h-6 text-primary-foreground" />
+                      </div>
+                      <div className="text-right">
+                        <span className="text-2xl font-bold text-white">{service.metric}</span>
+                        <p className="text-xs text-white/80">{service.metricLabel}</p>
                       </div>
                     </div>
                   </div>
                   <div className="p-6">
+                    <p className="text-xs text-primary font-medium uppercase tracking-wider mb-1">{service.subtitle}</p>
                     <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                    <p className="text-muted-foreground mb-4">{service.description}</p>
+                    <p className="text-muted-foreground mb-4 text-sm">{service.description}</p>
                     <ul className="space-y-2">
                       {service.features.map((feature) => (
                         <li key={feature} className="flex items-center gap-2 text-sm text-foreground">
@@ -380,27 +414,39 @@ function ServicesSection() {
 }
 
 function SolutionsSection() {
-  const solutions = [
+  const industries = [
     {
-      title: "Custom Mobile Applications",
-      description: "We build mobile applications that users love. Our team crafts intuitive interfaces and powerful functionality to help your business reach customers wherever they are.",
+      title: "Financial Services",
+      subtitle: "Banking, Insurance & FinTech",
+      description: "Digital banking platforms, regulatory compliance tools, and AI-powered fraud detection systems that transform customer experiences while meeting stringent security requirements.",
       image: appDevImage,
-      benefits: ["Increased user engagement", "Streamlined operations", "Revenue growth through mobile commerce"],
-      reverse: false,
+      stats: [
+        { value: "45%", label: "Faster transactions" },
+        { value: "99.9%", label: "System uptime" },
+      ],
+      cta: "View Financial Solutions",
     },
     {
-      title: "Modern Web Experiences",
-      description: "From e-commerce platforms to enterprise dashboards, we create web solutions that are fast, secure, and beautifully designed to convert visitors into customers.",
+      title: "Healthcare & Life Sciences",
+      subtitle: "Providers, Payers & Pharma",
+      description: "Patient engagement platforms, telehealth solutions, and clinical workflow automation that improve outcomes while ensuring HIPAA compliance and data security.",
       image: webDesignImage,
-      benefits: ["Higher conversion rates", "Improved brand perception", "Seamless user journeys"],
-      reverse: true,
+      stats: [
+        { value: "60%", label: "Reduced wait times" },
+        { value: "3x", label: "Patient engagement" },
+      ],
+      cta: "View Healthcare Solutions",
     },
     {
-      title: "Intelligent AI Assistants",
-      description: "Our AI chatbots leverage cutting-edge natural language processing to provide instant, accurate responses that delight customers and reduce support costs.",
+      title: "Retail & E-Commerce",
+      subtitle: "Online & Omnichannel",
+      description: "Unified commerce platforms, inventory management systems, and personalized recommendation engines that drive sales and customer loyalty.",
       image: aiChatbotImage,
-      benefits: ["24/7 customer support", "Reduced operational costs", "Personalized interactions"],
-      reverse: false,
+      stats: [
+        { value: "35%", label: "Revenue increase" },
+        { value: "50%", label: "Cart conversion" },
+      ],
+      cta: "View Retail Solutions",
     },
   ];
 
@@ -408,71 +454,56 @@ function SolutionsSection() {
     <section id="solutions" className="py-24 lg:py-32 bg-card">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
-          <div className="text-center mb-20">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Solutions</span>
+          <div className="text-center mb-16">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Industry Solutions</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Tailored to Your Success
+              Sector-Specific Expertise
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Every project is unique. We combine our expertise with your vision to create solutions that exceed expectations.
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              Deep industry knowledge combined with technical excellence. We understand the unique challenges and regulations of your sector.
             </p>
           </div>
         </AnimatedSection>
 
-        <div className="space-y-24">
-          {solutions.map((solution, index) => (
-            <AnimatedSection key={solution.title}>
-              <div
-                className={`flex flex-col ${
-                  solution.reverse ? "lg:flex-row-reverse" : "lg:flex-row"
-                } items-center gap-12 lg:gap-16`}
+        <div className="grid lg:grid-cols-3 gap-8">
+          {industries.map((industry, index) => (
+            <AnimatedSection key={industry.title}>
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
               >
-                <motion.div
-                  initial={{ opacity: 0, x: solution.reverse ? 50 : -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8 }}
-                  viewport={{ once: true }}
-                  className="flex-1"
-                >
-                  <div className="relative rounded-xl overflow-hidden shadow-xl">
+                <Card className="overflow-hidden hover-elevate group h-full flex flex-col" data-testid={`card-industry-${index}`}>
+                  <div className="relative h-40 overflow-hidden">
                     <img
-                      src={solution.image}
-                      alt={solution.title}
-                      className="w-full aspect-video object-cover"
+                      src={industry.image}
+                      alt={industry.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <p className="text-xs text-white/80 font-medium">{industry.subtitle}</p>
+                      <h3 className="text-lg font-semibold text-white">{industry.title}</h3>
+                    </div>
                   </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: solution.reverse ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  viewport={{ once: true }}
-                  className="flex-1"
-                >
-                  <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {solution.title}
-                  </h3>
-                  <p className="text-muted-foreground text-lg mb-6">
-                    {solution.description}
-                  </p>
-                  <ul className="space-y-3 mb-8">
-                    {solution.benefits.map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check className="w-4 h-4 text-primary" />
+                  <div className="p-6 flex-1 flex flex-col">
+                    <p className="text-muted-foreground text-sm mb-6 flex-1">{industry.description}</p>
+                    <div className="flex gap-6 mb-6 py-4 border-y border-border">
+                      {industry.stats.map((stat) => (
+                        <div key={stat.label}>
+                          <div className="text-xl font-bold text-primary">{stat.value}</div>
+                          <div className="text-xs text-muted-foreground">{stat.label}</div>
                         </div>
-                        <span className="text-foreground">{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button data-testid={`button-solution-${index}`}>
-                    Learn More
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </motion.div>
-              </div>
+                      ))}
+                    </div>
+                    <Button variant="outline" className="w-full" data-testid={`button-solution-${index}`}>
+                      {industry.cta}
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
             </AnimatedSection>
           ))}
         </div>
@@ -486,26 +517,34 @@ function ProcessSection() {
     {
       number: "01",
       icon: MessageSquare,
-      title: "Discovery",
-      description: "We start by understanding your business, goals, and target audience through in-depth consultations.",
+      title: "Assess",
+      subtitle: "Strategic Discovery",
+      description: "Comprehensive analysis of your current state, business objectives, and technology landscape to identify opportunities and gaps.",
+      deliverables: ["Maturity Assessment", "Gap Analysis Report", "Strategic Roadmap"],
     },
     {
       number: "02",
       icon: Palette,
-      title: "Design",
-      description: "Our designers create intuitive interfaces and engaging experiences that align with your brand.",
+      title: "Co-Create",
+      subtitle: "Solution Design",
+      description: "Collaborative workshops with your team to design solutions that align with your vision, constraints, and success criteria.",
+      deliverables: ["Solution Architecture", "UX Prototypes", "Technical Specs"],
     },
     {
       number: "03",
       icon: Code,
-      title: "Development",
-      description: "Expert engineers bring designs to life using cutting-edge technologies and best practices.",
+      title: "Execute",
+      subtitle: "Agile Development",
+      description: "Iterative development with continuous feedback loops, ensuring alignment with evolving requirements and quality standards.",
+      deliverables: ["Working Software", "Documentation", "Training Materials"],
     },
     {
       number: "04",
       icon: Zap,
-      title: "Launch",
-      description: "We deploy, test, and optimize your solution for maximum performance and reliability.",
+      title: "Optimize",
+      subtitle: "Continuous Improvement",
+      description: "Ongoing monitoring, performance optimization, and strategic enhancements to maximize ROI and adapt to changing needs.",
+      deliverables: ["Performance Reports", "Optimization Plan", "Support & Maintenance"],
     },
   ];
 
@@ -514,17 +553,17 @@ function ProcessSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Process</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Engagement Model</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              From Idea to Reality
+              A Proven Path to Success
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Our proven methodology ensures every project is delivered on time, on budget, and exceeds expectations.
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              Our structured engagement methodology ensures transparency, accountability, and measurable outcomes at every stage of your digital transformation journey.
             </p>
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, index) => (
             <AnimatedSection key={step.number}>
               <motion.div
@@ -534,21 +573,32 @@ function ProcessSection() {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <div className="text-center">
-                  <div className="relative inline-block mb-6">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                      <step.icon className="w-8 h-8 text-primary" />
+                <Card className="p-6 h-full hover-elevate">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <step.icon className="w-6 h-6 text-primary" />
                     </div>
-                    <span className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center">
-                      {step.number}
-                    </span>
+                    <div>
+                      <span className="text-xs text-primary font-medium">{step.subtitle}</span>
+                      <h3 className="text-lg font-semibold text-foreground">{step.title}</h3>
+                    </div>
                   </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
-                </div>
+                  <p className="text-muted-foreground text-sm mb-4">{step.description}</p>
+                  <div className="border-t border-border pt-4">
+                    <p className="text-xs font-medium text-foreground mb-2">Key Deliverables:</p>
+                    <ul className="space-y-1">
+                      {step.deliverables.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <Check className="w-3 h-3 text-primary" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Card>
 
                 {index < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-gradient-to-r from-primary/30 to-transparent -translate-x-10" />
+                  <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-0.5 bg-primary/30" />
                 )}
               </motion.div>
             </AnimatedSection>
@@ -559,18 +609,48 @@ function ProcessSection() {
   );
 }
 
-function AboutSection() {
+function WhyVanaaSection() {
+  const benefits = [
+    {
+      icon: Shield,
+      title: "Independent & Objective",
+      description: "Unbiased recommendations driven by your success, not vendor partnerships.",
+    },
+    {
+      icon: Users,
+      title: "Expert Practitioners",
+      description: "Former CxOs and industry veterans who have solved the challenges you face.",
+    },
+    {
+      icon: Zap,
+      title: "Accelerated Results",
+      description: "Proven frameworks that reduce time-to-value by up to 40%.",
+    },
+  ];
+
   const stats = [
-    { value: "150+", label: "Projects Delivered" },
-    { value: "50+", label: "Happy Clients" },
-    { value: "15+", label: "Team Members" },
-    { value: "99%", label: "Client Satisfaction" },
+    { value: "500+", label: "Enterprise Clients" },
+    { value: "98%", label: "Client Retention" },
+    { value: "50+", label: "Technology Experts" },
+    { value: "10+", label: "Years of Excellence" },
   ];
 
   return (
     <section id="about" className="py-24 lg:py-32 bg-card">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">The vanaaAI Advantage</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+              Why Leaders Choose Us
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              Information is everywhere. Trusted insights are not. We combine deep expertise with practical experience to deliver results that matter.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
           <AnimatedSection>
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -581,12 +661,12 @@ function AboutSection() {
               <div className="relative">
                 <img
                   src={teamImage}
-                  alt="Our team"
+                  alt="Our team of experts"
                   className="rounded-xl shadow-xl w-full"
                 />
                 <div className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground p-6 rounded-xl shadow-lg hidden md:block">
-                  <div className="text-3xl font-bold">10+</div>
-                  <div className="text-sm">Years Experience</div>
+                  <div className="text-3xl font-bold">98%</div>
+                  <div className="text-sm">Client Satisfaction</div>
                 </div>
               </div>
             </motion.div>
@@ -598,33 +678,40 @@ function AboutSection() {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
+              className="space-y-6"
             >
-              <span className="text-primary font-semibold text-sm uppercase tracking-wider">About Us</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6">
-                Building Tomorrow's Technology Today
-              </h2>
-              <p className="text-muted-foreground text-lg mb-6">
-                vanaaAI technologies is a forward-thinking software company dedicated to helping businesses 
-                thrive in the digital age. Our team of expert developers, designers, and strategists work 
-                together to deliver innovative solutions that make a real impact.
-              </p>
-              <p className="text-muted-foreground mb-8">
-                We believe in the power of technology to transform businesses and improve lives. 
-                That's why we approach every project with passion, creativity, and an unwavering 
-                commitment to excellence.
-              </p>
-
-              <div className="grid grid-cols-2 gap-6">
-                {stats.map((stat) => (
-                  <div key={stat.label} className="text-center p-4 bg-background rounded-lg">
-                    <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+              {benefits.map((benefit, index) => (
+                <div key={benefit.title} className="flex gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <benefit.icon className="w-6 h-6 text-primary" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-1">{benefit.title}</h3>
+                    <p className="text-muted-foreground">{benefit.description}</p>
+                  </div>
+                </div>
+              ))}
             </motion.div>
           </AnimatedSection>
         </div>
+
+        <AnimatedSection>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {stats.map((stat) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+                className="text-center p-6 bg-background rounded-lg border border-border"
+              >
+                <div className="text-3xl md:text-4xl font-bold text-primary">{stat.value}</div>
+                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );
@@ -633,21 +720,27 @@ function AboutSection() {
 function TestimonialsSection() {
   const testimonials = [
     {
-      quote: "vanaaAI technologies transformed our outdated systems into a modern, efficient platform. Their expertise and professionalism exceeded our expectations.",
+      quote: "vanaaAI technologies helped us navigate our digital transformation with confidence. Their strategic guidance and execution were instrumental in achieving a 45% improvement in operational efficiency.",
       author: "Sarah Johnson",
-      role: "CEO, TechStart Inc.",
+      role: "Chief Digital Officer",
+      company: "Global Financial Services",
+      outcome: "45% efficiency improvement",
       avatar: "SJ",
     },
     {
-      quote: "The AI chatbot they built for us reduced our support tickets by 60%. It's like having a 24/7 support team that never sleeps.",
+      quote: "The AI platform they built reduced our customer response time from hours to seconds. Their team's expertise in NLP and enterprise integration was exceptional.",
       author: "Michael Chen",
-      role: "CTO, RetailFlow",
+      role: "VP of Technology",
+      company: "Fortune 500 Retailer",
+      outcome: "70% cost reduction",
       avatar: "MC",
     },
     {
-      quote: "Their attention to detail and commitment to quality is unmatched. They didn't just build an app; they built a solution that our users love.",
+      quote: "Their maturity assessment revealed gaps we hadn't considered. The roadmap they provided became our blueprint for modernization, delivering ROI within 6 months.",
       author: "Emily Rodriguez",
-      role: "Product Manager, HealthSync",
+      role: "CTO",
+      company: "Healthcare Technology",
+      outcome: "6-month payback period",
       avatar: "ER",
     },
   ];
@@ -657,12 +750,12 @@ function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Client Success Stories</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              What Our Clients Say
+              Delivering Results Today and Tomorrow
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Don't just take our word for it. Here's what our clients have to say about working with us.
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              See how we've helped enterprise leaders achieve measurable business outcomes through strategic technology partnerships.
             </p>
           </div>
         </AnimatedSection>
@@ -676,26 +769,23 @@ function TestimonialsSection() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 h-full" data-testid={`card-testimonial-${index}`}>
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <svg
-                        key={i}
-                        className="w-5 h-5 text-yellow-500 fill-current"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <blockquote className="text-foreground mb-6">"{testimonial.quote}"</blockquote>
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold">
-                      {testimonial.avatar}
+                <Card className="p-6 h-full flex flex-col" data-testid={`card-testimonial-${index}`}>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="px-3 py-1 bg-primary/10 rounded-full">
+                      <span className="text-xs font-medium text-primary">{testimonial.outcome}</span>
                     </div>
-                    <div>
-                      <div className="font-semibold text-foreground">{testimonial.author}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                  </div>
+                  <blockquote className="text-foreground mb-6 flex-1 text-sm leading-relaxed">"{testimonial.quote}"</blockquote>
+                  <div className="border-t border-border pt-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm">
+                        {testimonial.avatar}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground text-sm">{testimonial.author}</div>
+                        <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+                        <div className="text-xs text-primary">{testimonial.company}</div>
+                      </div>
                     </div>
                   </div>
                 </Card>
@@ -757,13 +847,13 @@ function ContactSection() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <span className="text-primary font-semibold text-sm uppercase tracking-wider">Contact Us</span>
+              <span className="text-primary font-semibold text-sm uppercase tracking-wider">Get Started</span>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-6">
-                Let's Build Something Amazing
+                Talk to an Expert
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                Ready to start your next project? Get in touch with us and let's discuss 
-                how we can help bring your vision to life.
+                Ready to accelerate your digital transformation? Connect with our advisory team 
+                and discover how we can help you achieve your business objectives.
               </p>
 
               <div className="space-y-6 mb-8">
@@ -773,7 +863,7 @@ function ContactSection() {
                   </div>
                   <div>
                     <div className="text-sm text-muted-foreground">Email</div>
-                    <div className="text-foreground font-medium">hello@nexatech.com</div>
+                    <div className="text-foreground font-medium">hello@vanaaai.com</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -968,35 +1058,44 @@ function Footer() {
     <footer className="py-12 bg-foreground text-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8 mb-12">
-          <div className="md:col-span-2">
+          <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
                 <Code className="w-5 h-5 text-primary-foreground" />
               </div>
               <span className="font-bold text-xl">vanaaAI</span>
             </div>
-            <p className="text-background/70 mb-4 max-w-md">
-              Transforming businesses through innovative software solutions. 
-              App development, web design, and AI chatbots that make a difference.
+            <p className="text-background/70 text-sm">
+              Independent, objective, actionable technology solutions for enterprise leaders.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
-            <ul className="space-y-2 text-background/70">
-              <li>App Development</li>
-              <li>Web Design</li>
-              <li>AI Chatbots</li>
-              <li>Consulting</li>
+            <h4 className="font-semibold mb-4 text-sm">Advisory</h4>
+            <ul className="space-y-2 text-background/70 text-sm">
+              <li>Application Advisory</li>
+              <li>Digital Experience</li>
+              <li>AI & Automation</li>
+              <li>Strategy Consulting</li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-2 text-background/70">
+            <h4 className="font-semibold mb-4 text-sm">Industries</h4>
+            <ul className="space-y-2 text-background/70 text-sm">
+              <li>Financial Services</li>
+              <li>Healthcare</li>
+              <li>Retail & E-Commerce</li>
+              <li>Technology</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-4 text-sm">Company</h4>
+            <ul className="space-y-2 text-background/70 text-sm">
               <li>About Us</li>
+              <li>Client Stories</li>
               <li>Careers</li>
-              <li>Blog</li>
               <li>Contact</li>
             </ul>
           </div>
@@ -1009,6 +1108,7 @@ function Footer() {
           <div className="flex items-center gap-6 text-background/60 text-sm">
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
+            <span>Cookie Policy</span>
           </div>
         </div>
       </div>
@@ -1025,7 +1125,7 @@ export default function Home() {
         <ServicesSection />
         <SolutionsSection />
         <ProcessSection />
-        <AboutSection />
+        <WhyVanaaSection />
         <TestimonialsSection />
         <ContactSection />
       </main>
