@@ -100,12 +100,74 @@ function Header() {
           </div>
 
           <nav className="hidden md:flex items-center gap-6">
+            <div className="relative group">
+              <button
+                onClick={() => scrollToSection("services")}
+                className={`text-sm font-medium transition-colors hover:opacity-80 py-2 flex items-center gap-1 ${
+                  isScrolled ? "text-foreground" : "text-white/90"
+                }`}
+                data-testid="link-nav-services"
+              >
+                Services
+                <ChevronDown className="w-3 h-3" />
+              </button>
+              <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="bg-background border border-border rounded-md shadow-lg p-4 min-w-[280px]">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Our Services</p>
+                  <div className="space-y-1">
+                    <Link href="/services/cybersecurity">
+                      <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-md bg-red-500/10 flex items-center justify-center">
+                          <Shield className="w-4 h-4 text-red-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Cybersecurity</p>
+                          <p className="text-xs text-muted-foreground">Security & Compliance</p>
+                        </div>
+                      </div>
+                    </Link>
+                    <Link href="/services/data-analytics">
+                      <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-md bg-blue-500/10 flex items-center justify-center">
+                          <BarChart3 className="w-4 h-4 text-blue-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Data Analytics</p>
+                          <p className="text-xs text-muted-foreground">Business Intelligence</p>
+                        </div>
+                      </div>
+                    </Link>
+                    <Link href="/services/ai-chatbot">
+                      <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-md bg-purple-500/10 flex items-center justify-center">
+                          <Bot className="w-4 h-4 text-purple-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">AI Chatbot</p>
+                          <p className="text-xs text-muted-foreground">Conversational AI</p>
+                        </div>
+                      </div>
+                    </Link>
+                    <Link href="/services/software-solutions">
+                      <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-md bg-green-500/10 flex items-center justify-center">
+                          <Code className="w-4 h-4 text-green-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Software Solutions</p>
+                          <p className="text-xs text-muted-foreground">Custom Development</p>
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
             {[
-              { label: "Services", id: "services", description: "App Development, Web Design & AI Chatbots" },
-              { label: "Solutions", id: "solutions", description: "Enterprise-grade software solutions" },
-              { label: "Process", id: "process", description: "Discovery, Design, Development & Launch" },
-              { label: "About", id: "about", description: "Our story and client testimonials" },
-              { label: "Contact", id: "contact", description: "Get in touch with our team" },
+              { label: "Industries", id: "solutions", description: "Financial, Healthcare & Retail" },
+              { label: "Process", id: "process", description: "Our engagement methodology" },
+              { label: "About", id: "about", description: "Why leaders choose us" },
+              { label: "Contact", id: "contact", description: "Talk to an expert" },
             ].map((item) => (
               <div key={item.id} className="relative group">
                 <button
@@ -158,9 +220,37 @@ function Header() {
           className="md:hidden bg-background border-b border-border"
         >
           <nav className="flex flex-col p-4 gap-2">
+            <div className="py-2 px-4">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Services</p>
+              <div className="space-y-1 ml-2">
+                <Link href="/services/cybersecurity" onClick={() => setIsMobileMenuOpen(false)}>
+                  <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
+                    <Shield className="w-4 h-4 text-red-500" />
+                    <span className="text-sm">Cybersecurity</span>
+                  </div>
+                </Link>
+                <Link href="/services/data-analytics" onClick={() => setIsMobileMenuOpen(false)}>
+                  <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
+                    <BarChart3 className="w-4 h-4 text-blue-500" />
+                    <span className="text-sm">Data Analytics</span>
+                  </div>
+                </Link>
+                <Link href="/services/ai-chatbot" onClick={() => setIsMobileMenuOpen(false)}>
+                  <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
+                    <Bot className="w-4 h-4 text-purple-500" />
+                    <span className="text-sm">AI Chatbot</span>
+                  </div>
+                </Link>
+                <Link href="/services/software-solutions" onClick={() => setIsMobileMenuOpen(false)}>
+                  <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
+                    <Code className="w-4 h-4 text-green-500" />
+                    <span className="text-sm">Software Solutions</span>
+                  </div>
+                </Link>
+              </div>
+            </div>
             {[
-              { label: "Services", id: "services" },
-              { label: "Solutions", id: "solutions" },
+              { label: "Industries", id: "solutions" },
               { label: "Process", id: "process" },
               { label: "About", id: "about" },
               { label: "Contact", id: "contact" },
