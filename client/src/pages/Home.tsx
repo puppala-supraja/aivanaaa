@@ -299,47 +299,47 @@ function HeroSection() {
   const slides = [
     {
       image: carouselImage1,
-      badge: "Trusted by 500+ Enterprises Worldwide",
-      title: "Your Partner for",
-      highlight: "Digital Transformation",
-      description: "Independent, objective, actionable technology solutions. From AI-powered platforms to enterprise applications, we help leaders drive better business outcomes.",
-      cta: "Talk to an Expert",
+      badge: "Technology Solutions Partner",
+      title: "Transforming Ideas into",
+      highlight: "Powerful Solutions",
+      description: "We build custom software, mobile apps, and web platforms that help businesses grow and succeed in the digital age.",
+      cta: "Get Started",
       ctaLink: "contact"
     },
     {
       image: carouselImage2,
-      badge: "Enterprise Security Solutions",
-      title: "Protecting Your Business with",
-      highlight: "Cybersecurity Excellence",
-      description: "Comprehensive security assessments, threat detection, and compliance solutions to safeguard your organization from evolving cyber threats.",
-      cta: "Explore Security",
-      ctaLink: "services"
-    },
-    {
-      image: carouselImage3,
-      badge: "Data-Driven Insights",
-      title: "Unlock Business Value with",
-      highlight: "Advanced Analytics",
-      description: "Transform raw data into actionable insights with our business intelligence and predictive analytics solutions that drive measurable outcomes.",
+      badge: "Protect Your Business",
+      title: "Stay Secure with",
+      highlight: "Cybersecurity Services",
+      description: "Shield your organization from cyber threats with our comprehensive security solutions and expert guidance.",
       cta: "Learn More",
       ctaLink: "services"
     },
     {
+      image: carouselImage3,
+      badge: "Make Smarter Decisions",
+      title: "Grow with",
+      highlight: "Data Analytics",
+      description: "Turn your data into valuable insights that drive better business decisions and measurable results.",
+      cta: "Explore Analytics",
+      ctaLink: "services"
+    },
+    {
       image: carouselImage4,
-      badge: "AI-Powered Innovation",
-      title: "Accelerate Growth with",
-      highlight: "Artificial Intelligence",
-      description: "Leverage cutting-edge AI and machine learning solutions to automate processes, enhance customer experiences, and gain competitive advantage.",
-      cta: "Discover AI Solutions",
+      badge: "Future-Ready Technology",
+      title: "Innovate with",
+      highlight: "AI Solutions",
+      description: "Harness the power of artificial intelligence to automate tasks, enhance experiences, and stay ahead of the competition.",
+      cta: "Discover AI",
       ctaLink: "services"
     },
     {
       image: carouselImage5,
-      badge: "Strategic Partnership",
-      title: "Collaborative Excellence for",
-      highlight: "Enterprise Success",
-      description: "Partner with our team of 50+ technology experts to design, implement, and scale solutions that align with your strategic business objectives.",
-      cta: "Start Your Journey",
+      badge: "Your Success is Our Mission",
+      title: "Build Together for",
+      highlight: "Lasting Results",
+      description: "Partner with our experienced team to create solutions tailored to your unique business needs and goals.",
+      cta: "Contact Us",
       ctaLink: "contact"
     }
   ];
@@ -416,30 +416,10 @@ function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8"
+          className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10"
         >
           {slides[currentSlide].description}
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-8 mb-10 text-white/70 text-sm"
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">500+</span>
-            <span>Enterprise Clients</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">98%</span>
-            <span>Client Satisfaction</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-white">50+</span>
-            <span>Technology Experts</span>
-          </div>
-        </motion.div>
 
         <motion.div
           key={`cta-${currentSlide}`}
