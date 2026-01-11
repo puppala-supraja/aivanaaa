@@ -516,7 +516,7 @@ function ServicesSection() {
                 viewport={{ once: true }}
               >
                 <Link href={service.href}>
-                  <Card className="overflow-hidden hover-elevate group h-full cursor-pointer" data-testid={`card-service-${index}`}>
+                  <Card className="overflow-hidden hover-elevate hover-lift group h-full cursor-pointer" data-testid={`card-service-${index}`}>
                     <div className="p-6">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
@@ -622,7 +622,7 @@ function SolutionsSection() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="overflow-hidden hover-elevate group h-full flex flex-col" data-testid={`card-industry-${index}`}>
+                <Card className="overflow-hidden hover-elevate hover-lift group h-full flex flex-col" data-testid={`card-industry-${index}`}>
                   <div className="relative h-40 overflow-hidden">
                     <img
                       src={industry.image}
@@ -721,7 +721,7 @@ function ProcessSection() {
                 viewport={{ once: true }}
                 className="relative"
               >
-                <Card className="p-6 h-full hover-elevate">
+                <Card className="p-6 h-full hover-elevate hover-lift">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                       <step.icon className="w-6 h-6 text-primary" />
@@ -917,7 +917,7 @@ function TestimonialsSection() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 h-full flex flex-col" data-testid={`card-testimonial-${index}`}>
+                <Card className="p-6 h-full flex flex-col hover-elevate hover-border-highlight transition-all" data-testid={`card-testimonial-${index}`}>
                   <div className="flex items-center gap-2 mb-4">
                     <div className="px-3 py-1 bg-primary/10 rounded-full">
                       <span className="text-xs font-medium text-primary">{testimonial.outcome}</span>

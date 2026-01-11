@@ -232,7 +232,7 @@ function SolutionsList({ service }: { service: typeof services.cybersecurity }) 
               transition={{ delay: index * 0.05, duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <Card className="p-5 h-full hover-elevate" data-testid={`card-solution-${index}`}>
+              <Card className="p-5 h-full hover-elevate hover-lift" data-testid={`card-solution-${index}`}>
                 <div className={`w-10 h-10 rounded-lg ${service.bgColor} flex items-center justify-center mb-4`}>
                   <Check className={`w-5 h-5 ${service.color}`} />
                 </div>
