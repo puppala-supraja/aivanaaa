@@ -94,9 +94,14 @@ function Header() {
           <Link href="/">
             <div className="flex items-center gap-2 cursor-pointer">
               <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
-              <span className={`font-bold text-xl ${isScrolled ? "text-foreground" : "text-white"}`}>
-                vanaaAI technologies
-              </span>
+              <div className="flex flex-col leading-tight">
+                <span className={`font-bold text-lg ${isScrolled ? "text-foreground" : "text-white"}`}>
+                  VANAAAI
+                </span>
+                <span className={`text-xs font-medium ${isScrolled ? "text-muted-foreground" : "text-white/70"}`}>
+                  Technologies
+                </span>
+              </div>
             </div>
           </Link>
 
@@ -1209,7 +1214,10 @@ function Footer() {
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
-              <span className="font-bold text-xl">vanaaAI</span>
+              <div className="flex flex-col leading-tight">
+                <span className="font-bold text-lg">VANAAAI</span>
+                <span className="text-xs font-medium text-background/70">Technologies</span>
+              </div>
             </div>
             <p className="text-background/70 text-sm">
               Independent, objective, actionable technology solutions for enterprise leaders.
