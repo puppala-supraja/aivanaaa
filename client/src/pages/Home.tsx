@@ -42,6 +42,7 @@ import teamImage from "@assets/stock_images/modern_tech_office_w_a2c758bc.jpg";
 import appDevImage from "@assets/stock_images/mobile_app_developme_8346191f.jpg";
 import webDesignImage from "@assets/stock_images/web_design_laptop_mo_fe6a0315.jpg";
 import aiChatbotImage from "@assets/stock_images/ai_chatbot_technolog_7cf2fba4.jpg";
+import logoImage from "@assets/generated_images/vanaaai_tech_company_logo.png";
 
 function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -90,14 +91,14 @@ function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-              <Code className="w-5 h-5 text-primary-foreground" />
+          <Link href="/">
+            <div className="flex items-center gap-2 cursor-pointer">
+              <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
+              <span className={`font-bold text-xl ${isScrolled ? "text-foreground" : "text-white"}`}>
+                vanaaAI technologies
+              </span>
             </div>
-            <span className={`font-bold text-xl ${isScrolled ? "text-foreground" : "text-white"}`}>
-              vanaaAI technologies
-            </span>
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-6">
             <div className="relative group">
@@ -1207,9 +1208,7 @@ function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-                <Code className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
               <span className="font-bold text-xl">vanaaAI</span>
             </div>
             <p className="text-background/70 text-sm">
