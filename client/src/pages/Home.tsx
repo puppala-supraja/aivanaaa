@@ -44,6 +44,12 @@ import webDesignImage from "@assets/stock_images/web_design_laptop_mo_fe6a0315.j
 import aiChatbotImage from "@assets/stock_images/ai_chatbot_technolog_7cf2fba4.jpg";
 import logoImage from "@assets/generated_images/vanaaai_tech_company_logo.png";
 
+import carouselImage1 from "@assets/stock_images/modern_technology_of_0928947c.jpg";
+import carouselImage2 from "@assets/stock_images/cybersecurity_networ_856879c0.jpg";
+import carouselImage3 from "@assets/stock_images/data_analytics_dashb_4d161ef5.jpg";
+import carouselImage4 from "@assets/stock_images/artificial_intellige_8b7d93f6.jpg";
+import carouselImage5 from "@assets/stock_images/enterprise_team_coll_27482979.jpg";
+
 function AnimatedSection({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -285,9 +291,65 @@ function Header() {
 }
 
 function HeroSection() {
+  const [currentSlide, setCurrentSlide] = useState(0);
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+
+  const slides = [
+    {
+      image: carouselImage1,
+      badge: "Trusted by 500+ Enterprises Worldwide",
+      title: "Your Partner for",
+      highlight: "Digital Transformation",
+      description: "Independent, objective, actionable technology solutions. From AI-powered platforms to enterprise applications, we help leaders drive better business outcomes.",
+      cta: "Talk to an Expert",
+      ctaLink: "contact"
+    },
+    {
+      image: carouselImage2,
+      badge: "Enterprise Security Solutions",
+      title: "Protecting Your Business with",
+      highlight: "Cybersecurity Excellence",
+      description: "Comprehensive security assessments, threat detection, and compliance solutions to safeguard your organization from evolving cyber threats.",
+      cta: "Explore Security",
+      ctaLink: "services"
+    },
+    {
+      image: carouselImage3,
+      badge: "Data-Driven Insights",
+      title: "Unlock Business Value with",
+      highlight: "Advanced Analytics",
+      description: "Transform raw data into actionable insights with our business intelligence and predictive analytics solutions that drive measurable outcomes.",
+      cta: "Learn More",
+      ctaLink: "services"
+    },
+    {
+      image: carouselImage4,
+      badge: "AI-Powered Innovation",
+      title: "Accelerate Growth with",
+      highlight: "Artificial Intelligence",
+      description: "Leverage cutting-edge AI and machine learning solutions to automate processes, enhance customer experiences, and gain competitive advantage.",
+      cta: "Discover AI Solutions",
+      ctaLink: "services"
+    },
+    {
+      image: carouselImage5,
+      badge: "Strategic Partnership",
+      title: "Collaborative Excellence for",
+      highlight: "Enterprise Success",
+      description: "Partner with our team of 50+ technology experts to design, implement, and scale solutions that align with your strategic business objectives.",
+      cta: "Start Your Journey",
+      ctaLink: "contact"
+    }
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -296,61 +358,73 @@ function HeroSection() {
     }
   };
 
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
+  };
+
   return (
     <section className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-      <motion.div 
-        className="absolute inset-0 z-0"
-        style={{ y }}
-      >
-        <img
-          src={heroImage}
-          alt="Modern tech office"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
-      </motion.div>
+      {slides.map((slide, index) => (
+        <motion.div
+          key={index}
+          className="absolute inset-0 z-0"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: currentSlide === index ? 1 : 0 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
+          style={{ y: currentSlide === index ? y : 0 }}
+        >
+          <img
+            src={slide.image}
+            alt={slide.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
+        </motion.div>
+      ))}
 
       <motion.div 
         className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center"
         style={{ opacity }}
       >
         <motion.div
+          key={`badge-${currentSlide}`}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
         >
           <span className="inline-block px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-white/90 text-sm font-medium mb-6">
-            Trusted by 500+ Enterprises Worldwide
+            {slides[currentSlide].badge}
           </span>
         </motion.div>
 
         <motion.h1
+          key={`title-${currentSlide}`}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Your Partner for
+          {slides[currentSlide].title}
           <br />
           <span className="text-primary-foreground bg-primary px-4 py-1 rounded-md inline-block mt-2">
-            Digital Transformation
+            {slides[currentSlide].highlight}
           </span>
         </motion.h1>
 
         <motion.p
+          key={`desc-${currentSlide}`}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8"
         >
-          Independent, objective, actionable technology solutions. 
-          From AI-powered platforms to enterprise applications, we help leaders drive better business outcomes.
+          {slides[currentSlide].description}
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
           className="flex flex-wrap items-center justify-center gap-8 mb-10 text-white/70 text-sm"
         >
           <div className="flex items-center gap-2">
@@ -368,18 +442,19 @@ function HeroSection() {
         </motion.div>
 
         <motion.div
+          key={`cta-${currentSlide}`}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Button 
             size="lg" 
-            onClick={() => scrollToSection("contact")}
+            onClick={() => scrollToSection(slides[currentSlide].ctaLink)}
             className="min-w-[200px]"
             data-testid="button-hero-start"
           >
-            Talk to an Expert
+            {slides[currentSlide].cta}
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
           <Button 
@@ -393,6 +468,22 @@ function HeroSection() {
           </Button>
         </motion.div>
       </motion.div>
+
+      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-20 flex items-center gap-3">
+        {slides.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`transition-all duration-300 ${
+              currentSlide === index 
+                ? "w-8 h-2 bg-white rounded-full" 
+                : "w-2 h-2 bg-white/50 rounded-full hover:bg-white/70"
+            }`}
+            data-testid={`carousel-dot-${index}`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
 
       <motion.div
         initial={{ opacity: 0 }}
