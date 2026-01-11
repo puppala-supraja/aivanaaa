@@ -31,8 +31,10 @@ import {
   Users,
   Menu,
   X,
-  CheckCircle2
+  CheckCircle2,
+  BarChart3
 } from "lucide-react";
+import { Link } from "wouter";
 
 import heroImage from "@assets/stock_images/modern_tech_office_w_3260c6fe.jpg";
 import officeImage from "@assets/stock_images/modern_tech_office_w_3ea47e11.jpg";
@@ -317,34 +319,84 @@ function HeroSection() {
 function ServicesSection() {
   const services = [
     {
-      icon: Smartphone,
-      title: "Application Advisory",
-      subtitle: "Mobile & Enterprise Apps",
-      description: "Strategic guidance and development of mission-critical applications that drive operational efficiency and customer engagement.",
-      image: appDevImage,
-      metric: "40%",
-      metricLabel: "Faster time-to-market",
-      features: ["Platform Strategy Assessment", "Architecture Review", "Performance Optimization"],
+      icon: Shield,
+      title: "Cybersecurity",
+      subtitle: "Security Solutions",
+      description: "Comprehensive security solutions to protect your organization from evolving cyber threats and ensure compliance.",
+      color: "text-red-500",
+      bgColor: "bg-red-500",
+      bgColorLight: "bg-red-500/10",
+      metric: "99.9%",
+      metricLabel: "Threat Detection",
+      href: "/services/cybersecurity",
+      solutions: [
+        "Security Assessments",
+        "Penetration Testing",
+        "Identity Management",
+        "24/7 SOC Monitoring",
+        "Incident Response",
+        "Compliance Management",
+      ],
     },
     {
-      icon: Monitor,
-      title: "Digital Experience",
-      subtitle: "Web & Platform Design",
-      description: "End-to-end digital transformation services that modernize your web presence and create compelling user experiences.",
-      image: webDesignImage,
-      metric: "65%",
-      metricLabel: "Increase in conversions",
-      features: ["UX Maturity Assessment", "Design System Strategy", "Accessibility Compliance"],
+      icon: BarChart3,
+      title: "Data Analytics",
+      subtitle: "Business Intelligence",
+      description: "Transform raw data into actionable insights that drive growth and operational excellence.",
+      color: "text-blue-500",
+      bgColor: "bg-blue-500",
+      bgColorLight: "bg-blue-500/10",
+      metric: "45%",
+      metricLabel: "Faster Decisions",
+      href: "/services/data-analytics",
+      solutions: [
+        "BI Dashboards",
+        "Predictive Analytics",
+        "Data Warehousing",
+        "ETL Development",
+        "Customer Analytics",
+        "Real-time Processing",
+      ],
     },
     {
       icon: Bot,
-      title: "AI & Automation",
-      subtitle: "Intelligent Solutions",
-      description: "Harness the power of AI to automate processes, enhance decision-making, and deliver personalized customer experiences at scale.",
-      image: aiChatbotImage,
+      title: "AI Chatbot",
+      subtitle: "Conversational AI",
+      description: "Intelligent chatbots that provide instant, accurate responses while reducing support costs.",
+      color: "text-purple-500",
+      bgColor: "bg-purple-500",
+      bgColorLight: "bg-purple-500/10",
       metric: "70%",
-      metricLabel: "Reduction in support costs",
-      features: ["AI Readiness Assessment", "Chatbot Implementation", "Process Automation"],
+      metricLabel: "Cost Reduction",
+      href: "/services/ai-chatbot",
+      solutions: [
+        "Customer Support Bots",
+        "Sales Assistants",
+        "Internal Help Desks",
+        "Appointment Scheduling",
+        "Lead Qualification",
+        "Multilingual Support",
+      ],
+    },
+    {
+      icon: Code,
+      title: "Software Solutions",
+      subtitle: "Custom Development",
+      description: "End-to-end software development services tailored to your business needs.",
+      color: "text-green-500",
+      bgColor: "bg-green-500",
+      bgColorLight: "bg-green-500/10",
+      metric: "200+",
+      metricLabel: "Projects Delivered",
+      href: "/services/software-solutions",
+      solutions: [
+        "Web Applications",
+        "Mobile Apps",
+        "Enterprise Software",
+        "E-commerce Platforms",
+        "API Development",
+        "Cloud Migration",
+      ],
     },
   ];
 
@@ -353,17 +405,17 @@ function ServicesSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Advisory Pillars</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Services</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Enabling Faster, Smarter Business Decisions
+              Comprehensive Technology Solutions
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              Our expert guidance helps you assess current performance, identify gaps, implement best practices, and achieve measurable business outcomes.
+              From security to AI, we offer end-to-end services to help your business thrive in the digital age.
             </p>
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {services.map((service, index) => (
             <AnimatedSection key={service.title}>
               <motion.div
@@ -372,38 +424,43 @@ function ServicesSection() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="overflow-hidden hover-elevate group h-full" data-testid={`card-service-${index}`}>
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                      <div className="w-12 h-12 rounded-lg bg-primary flex items-center justify-center">
-                        <service.icon className="w-6 h-6 text-primary-foreground" />
+                <Link href={service.href}>
+                  <Card className="overflow-hidden hover-elevate group h-full cursor-pointer" data-testid={`card-service-${index}`}>
+                    <div className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-12 h-12 rounded-lg ${service.bgColorLight} flex items-center justify-center`}>
+                            <service.icon className={`w-6 h-6 ${service.color}`} />
+                          </div>
+                          <div>
+                            <p className={`text-xs font-medium uppercase tracking-wider ${service.color}`}>{service.subtitle}</p>
+                            <h3 className="text-xl font-semibold text-foreground">{service.title}</h3>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <span className={`text-2xl font-bold ${service.color}`}>{service.metric}</span>
+                          <p className="text-xs text-muted-foreground">{service.metricLabel}</p>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <span className="text-2xl font-bold text-white">{service.metric}</span>
-                        <p className="text-xs text-white/80">{service.metricLabel}</p>
+                      
+                      <p className="text-muted-foreground mb-4 text-sm">{service.description}</p>
+                      
+                      <div className="grid grid-cols-2 gap-2 mb-4">
+                        {service.solutions.map((solution) => (
+                          <div key={solution} className="flex items-center gap-2 text-sm text-foreground">
+                            <Check className={`w-4 h-4 ${service.color} flex-shrink-0`} />
+                            <span className="truncate">{solution}</span>
+                          </div>
+                        ))}
+                      </div>
+                      
+                      <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+                        View All Solutions
+                        <ArrowRight className="w-4 h-4" />
                       </div>
                     </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-xs text-primary font-medium uppercase tracking-wider mb-1">{service.subtitle}</p>
-                    <h3 className="text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                    <p className="text-muted-foreground mb-4 text-sm">{service.description}</p>
-                    <ul className="space-y-2">
-                      {service.features.map((feature) => (
-                        <li key={feature} className="flex items-center gap-2 text-sm text-foreground">
-                          <Check className="w-4 h-4 text-primary" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Card>
+                  </Card>
+                </Link>
               </motion.div>
             </AnimatedSection>
           ))}
