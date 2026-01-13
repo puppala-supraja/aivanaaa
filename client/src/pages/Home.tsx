@@ -1487,6 +1487,96 @@ function TechStackSection() {
   );
 }
 
+function TeamSection() {
+  const team = [
+    {
+      name: "Dr. Sarah Chen",
+      role: "Chief AI Officer",
+      image: "SC",
+      bio: "Former Google AI researcher with 15+ years in machine learning. PhD in Computer Science from Stanford. Led AI initiatives at Fortune 100 companies.",
+      expertise: ["Deep Learning", "NLP", "Computer Vision"],
+    },
+    {
+      name: "Michael Torres",
+      role: "Head of Engineering",
+      image: "MT",
+      bio: "20+ years building scalable systems at AWS and Microsoft. Expert in cloud architecture and MLOps. Passionate about turning AI research into production systems.",
+      expertise: ["Cloud Architecture", "MLOps", "System Design"],
+    },
+    {
+      name: "Dr. Emily Park",
+      role: "Director of Data Science",
+      image: "EP",
+      bio: "Data science leader with experience at Meta and Netflix. Specializes in recommendation systems and predictive analytics. Published researcher in top ML conferences.",
+      expertise: ["Predictive Analytics", "Recommendation Systems", "A/B Testing"],
+    },
+    {
+      name: "James Wilson",
+      role: "VP of Client Success",
+      image: "JW",
+      bio: "15+ years helping enterprises adopt transformative technologies. Former management consultant at McKinsey. MBA from Harvard Business School.",
+      expertise: ["Digital Transformation", "Change Management", "Strategy"],
+    },
+  ];
+
+  return (
+    <section className="py-24 lg:py-32 bg-background">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Team</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+              AI Experts & Innovators
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              World-class talent from leading tech companies and research institutions, dedicated to delivering AI excellence.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {team.map((member, index) => (
+            <AnimatedSection key={member.name}>
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+                className="flip-card h-80"
+                data-testid={`card-team-${index}`}
+              >
+                <div className="flip-card-inner relative w-full h-full">
+                  <Card className="flip-card-front absolute w-full h-full p-6 flex flex-col items-center justify-center text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-2xl mb-4">
+                      {member.image}
+                    </div>
+                    <h3 className="text-lg font-semibold text-foreground mb-1">{member.name}</h3>
+                    <p className="text-sm text-primary font-medium mb-3">{member.role}</p>
+                    <div className="flex flex-wrap justify-center gap-1">
+                      {member.expertise.slice(0, 2).map((skill) => (
+                        <span key={skill} className="text-xs px-2 py-1 bg-muted rounded-full text-muted-foreground">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-4">Hover to learn more</p>
+                  </Card>
+                  
+                  <Card className="flip-card-back absolute w-full h-full p-6 flex flex-col justify-center bg-primary text-primary-foreground">
+                    <h3 className="text-lg font-semibold mb-2">{member.name}</h3>
+                    <p className="text-xs opacity-80 mb-4">{member.role}</p>
+                    <p className="text-sm leading-relaxed opacity-90">{member.bio}</p>
+                  </Card>
+                </div>
+              </motion.div>
+            </AnimatedSection>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
@@ -1498,6 +1588,7 @@ export default function Home() {
         <SolutionsSection />
         <ProcessSection />
         <WhyVanaaSection />
+        <TeamSection />
         <TechStackSection />
         <CaseStudiesSection />
         <ContactSection />
