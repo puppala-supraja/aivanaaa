@@ -1,0 +1,212 @@
+Build a production-ready, enterprise-grade AI software solutions website using Next.js (App Router) that is ready to deploy on AWS Serverless and mapped to the custom domain vanaaai.com.
+
+The website represents a professional AI consulting & software solutions company, inspired by the credibility, structure, and tone of established technology consulting firms and research-driven platforms (enterprise consulting + analyst-style authority).
+
+🧠 CORE OBJECTIVES
+
+Enterprise trust and credibility
+
+Clear AI value proposition for business decision-makers
+
+Modern but timeless UI (not flashy, not experimental)
+
+Optimized for SEO, lead generation, and long-term scalability
+
+Ready for AWS Serverless deployment with minimal changes
+
+🧱 TECH STACK REQUIREMENTS
+
+Next.js (App Router)
+
+Tailwind CSS for styling
+
+AWS Serverless-ready architecture
+
+Compatible with AWS Lambda, API Gateway, and CloudFront
+
+Environment-variable-based configuration
+
+Clean, modular, reusable components
+
+Production-ready folder structure
+
+🌐 DOMAIN & DEPLOYMENT
+
+Configure the application to be deployable on AWS Serverless
+
+Assume hosting via AWS (Lambda + CloudFront / similar)
+
+Domain to be vanaaai.com
+
+Use proper SEO metadata, canonical URLs, and Open Graph tags referencing https://vanaaai.com
+
+🎨 DESIGN & VISUAL DIRECTION
+
+Enterprise-grade, consulting-focused design
+
+Strong typography hierarchy
+
+Generous white space
+
+Subtle gradients (deep blue / navy with AI-cyan accents)
+
+Soft shadows, rounded cards, refined hover states
+
+Minimal animations (professional, subtle)
+
+The site should feel suitable for Fortune-500 clients and long-term partnerships.
+
+🧩 REQUIRED SECTIONS (ALL MUST BE INCLUDED)
+1️⃣ HERO / LANDING
+
+Clear enterprise headline focused on AI-driven business outcomes
+
+Professional subheading emphasizing transformation, intelligence, and reliability
+
+Two CTAs:
+
+“Explore AI Solutions”
+
+“Talk to Our Experts”
+
+2️⃣ TRUST & CREDIBILITY SECTION
+
+Consulting-style credibility strip
+
+Messaging such as:
+
+“Trusted by enterprises and growing organizations”
+
+Placeholder logos or neutral credibility indicators
+
+3️⃣ SERVICES
+
+Each service must be presented with:
+
+Short, business-oriented description
+
+Focus on outcomes, not buzzwords
+
+Include:
+
+AI Consulting & Strategy
+
+Custom AI Software Development
+
+AI Chatbots & Virtual Assistants
+
+Machine Learning & MLOps
+
+Data Engineering & Intelligent Automation
+
+4️⃣ INDUSTRIES / USE CASES
+
+Include concise AI-driven use cases for:
+
+Healthcare
+
+Finance
+
+Retail & E-commerce
+
+Manufacturing
+
+Logistics & Operations
+
+5️⃣ WHY CHOOSE VANAA AI
+
+Enterprise consulting tone
+
+Emphasis on:
+
+Quality engineering
+
+Long-term partnerships
+
+Responsible AI adoption
+
+Can be structured as principles, process steps, or value pillars
+
+6️⃣ CASE STUDIES / SUCCESS STORIES
+
+Professional, results-oriented case studies
+
+Each case study should highlight:
+
+Business challenge
+
+AI-driven solution
+
+Outcome (metrics can be placeholders)
+
+7️⃣ TECHNOLOGY STACK
+
+Clean, elegant section showcasing the AI ecosystem
+
+Include technologies such as:
+
+Python
+
+AI / ML frameworks
+
+Large Language Models
+
+Vector Databases
+
+Cloud-native infrastructure
+
+8️⃣ AI CHATBOT (REAL BACKEND)
+
+Include a real AI chatbot backend integrated into the site
+
+Serverless-compatible API route
+
+Chatbot persona:
+
+Enterprise AI consultant
+
+Professional, concise, business-focused responses
+
+Chatbot should help visitors understand services and initiate conversations
+
+9️⃣ CONTACT / LEAD GENERATION
+
+Strong enterprise CTA section
+
+Clean contact form or consultation request flow
+
+Optimized for conversion and trust
+
+🔟 FOOTER
+
+Company overview
+
+Navigation links
+
+Contact placeholders
+
+Copyright referencing vanaaai.com
+
+🔍 SEO & CONVERSION OPTIMIZATION
+
+SEO-friendly URLs
+
+Metadata optimized for AI consulting keywords
+
+Clear H1–H3 hierarchy
+
+Conversion-focused CTAs throughout the site
+
+Fast load performance
+
+🧠 BRAND TONE
+
+Confident
+
+Trust-driven
+
+Consulting-first
+
+Traditional software excellence with modern AI innovation
+
+Deliver a fully integrated, production-ready Next.js enterprise website that reflects a serious AI software solutions company and is ready for AWS Serverless deployment under the domain vanaai.com.

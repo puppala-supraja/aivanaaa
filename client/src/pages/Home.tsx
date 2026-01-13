@@ -102,7 +102,7 @@ function Header() {
               <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
               <div className="flex flex-col leading-tight">
                 <span className={`font-bold text-lg ${isScrolled ? "text-foreground" : "text-white"}`}>
-                  VANAAAI
+                  VANAA AI
                 </span>
                 <span className={`text-xs font-medium ${isScrolled ? "text-muted-foreground" : "text-white/70"}`}>
                   Technologies
@@ -125,27 +125,27 @@ function Header() {
               </button>
               <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                 <div className="bg-background border border-border rounded-md shadow-lg p-4 min-w-[280px]">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Our Services</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">AI Services</p>
                   <div className="space-y-1">
-                    <Link href="/services/cybersecurity">
+                    <Link href="/services/ai-consulting">
                       <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
-                        <div className="w-8 h-8 rounded-md bg-red-500/10 flex items-center justify-center">
-                          <Shield className="w-4 h-4 text-red-500" />
+                        <div className="w-8 h-8 rounded-md bg-cyan-500/10 flex items-center justify-center">
+                          <Zap className="w-4 h-4 text-cyan-500" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">Cybersecurity</p>
-                          <p className="text-xs text-muted-foreground">Security & Compliance</p>
+                          <p className="text-sm font-medium text-foreground">AI Consulting</p>
+                          <p className="text-xs text-muted-foreground">Strategy & Advisory</p>
                         </div>
                       </div>
                     </Link>
-                    <Link href="/services/data-analytics">
+                    <Link href="/services/ai-development">
                       <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
                         <div className="w-8 h-8 rounded-md bg-blue-500/10 flex items-center justify-center">
-                          <BarChart3 className="w-4 h-4 text-blue-500" />
+                          <Code className="w-4 h-4 text-blue-500" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">Data Analytics</p>
-                          <p className="text-xs text-muted-foreground">Business Intelligence</p>
+                          <p className="text-sm font-medium text-foreground">Custom AI Development</p>
+                          <p className="text-xs text-muted-foreground">AI Software Solutions</p>
                         </div>
                       </div>
                     </Link>
@@ -155,19 +155,30 @@ function Header() {
                           <Bot className="w-4 h-4 text-purple-500" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">AI Chatbot</p>
-                          <p className="text-xs text-muted-foreground">Conversational AI</p>
+                          <p className="text-sm font-medium text-foreground">AI Chatbots</p>
+                          <p className="text-xs text-muted-foreground">Virtual Assistants</p>
                         </div>
                       </div>
                     </Link>
-                    <Link href="/services/software-solutions">
+                    <Link href="/services/mlops">
                       <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
                         <div className="w-8 h-8 rounded-md bg-green-500/10 flex items-center justify-center">
-                          <Code className="w-4 h-4 text-green-500" />
+                          <BarChart3 className="w-4 h-4 text-green-500" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">Software Solutions</p>
-                          <p className="text-xs text-muted-foreground">Custom Development</p>
+                          <p className="text-sm font-medium text-foreground">ML & MLOps</p>
+                          <p className="text-xs text-muted-foreground">Production ML</p>
+                        </div>
+                      </div>
+                    </Link>
+                    <Link href="/services/data-engineering">
+                      <div className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-md bg-orange-500/10 flex items-center justify-center">
+                          <Shield className="w-4 h-4 text-orange-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">Data Engineering</p>
+                          <p className="text-xs text-muted-foreground">AI Infrastructure</p>
                         </div>
                       </div>
                     </Link>
@@ -233,30 +244,36 @@ function Header() {
         >
           <nav className="flex flex-col p-4 gap-2">
             <div className="py-2 px-4">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Services</p>
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">AI Services</p>
               <div className="space-y-1 ml-2">
-                <Link href="/services/cybersecurity" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/services/ai-consulting" onClick={() => setIsMobileMenuOpen(false)}>
                   <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
-                    <Shield className="w-4 h-4 text-red-500" />
-                    <span className="text-sm">Cybersecurity</span>
+                    <Zap className="w-4 h-4 text-cyan-500" />
+                    <span className="text-sm">AI Consulting</span>
                   </div>
                 </Link>
-                <Link href="/services/data-analytics" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/services/ai-development" onClick={() => setIsMobileMenuOpen(false)}>
                   <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
-                    <BarChart3 className="w-4 h-4 text-blue-500" />
-                    <span className="text-sm">Data Analytics</span>
+                    <Code className="w-4 h-4 text-blue-500" />
+                    <span className="text-sm">Custom AI Development</span>
                   </div>
                 </Link>
                 <Link href="/services/ai-chatbot" onClick={() => setIsMobileMenuOpen(false)}>
                   <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
                     <Bot className="w-4 h-4 text-purple-500" />
-                    <span className="text-sm">AI Chatbot</span>
+                    <span className="text-sm">AI Chatbots</span>
                   </div>
                 </Link>
-                <Link href="/services/software-solutions" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/services/mlops" onClick={() => setIsMobileMenuOpen(false)}>
                   <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
-                    <Code className="w-4 h-4 text-green-500" />
-                    <span className="text-sm">Software Solutions</span>
+                    <BarChart3 className="w-4 h-4 text-green-500" />
+                    <span className="text-sm">ML & MLOps</span>
+                  </div>
+                </Link>
+                <Link href="/services/data-engineering" onClick={() => setIsMobileMenuOpen(false)}>
+                  <div className="flex items-center gap-2 py-2 text-foreground hover:text-primary transition-colors">
+                    <Shield className="w-4 h-4 text-orange-500" />
+                    <span className="text-sm">Data Engineering</span>
                   </div>
                 </Link>
               </div>
@@ -299,47 +316,47 @@ function HeroSection() {
   const slides = [
     {
       image: carouselImage1,
-      badge: "Technology Solutions Partner",
-      title: "Transforming Ideas into",
-      highlight: "Powerful Solutions",
-      description: "We build custom software, mobile apps, and web platforms that help businesses grow and succeed in the digital age.",
-      cta: "Get Started",
-      ctaLink: "contact"
+      badge: "Enterprise AI Solutions",
+      title: "Transform Your Business with",
+      highlight: "Intelligent AI",
+      description: "Enterprise-grade AI consulting and software solutions that drive measurable business outcomes and sustainable competitive advantage.",
+      cta: "Explore AI Solutions",
+      ctaLink: "services"
     },
     {
       image: carouselImage2,
-      badge: "Protect Your Business",
-      title: "Stay Secure with",
-      highlight: "Cybersecurity Services",
-      description: "Shield your organization from cyber threats with our comprehensive security solutions and expert guidance.",
+      badge: "AI Strategy & Consulting",
+      title: "Navigate AI Adoption with",
+      highlight: "Expert Guidance",
+      description: "Strategic AI roadmaps and implementation frameworks designed for enterprise scalability and responsible AI adoption.",
+      cta: "Talk to Our Experts",
+      ctaLink: "contact"
+    },
+    {
+      image: carouselImage3,
+      badge: "Machine Learning & MLOps",
+      title: "Scale Intelligence with",
+      highlight: "Production ML",
+      description: "End-to-end machine learning solutions from model development to production deployment with robust MLOps infrastructure.",
       cta: "Learn More",
       ctaLink: "services"
     },
     {
-      image: carouselImage3,
-      badge: "Make Smarter Decisions",
-      title: "Grow with",
-      highlight: "Data Analytics",
-      description: "Turn your data into valuable insights that drive better business decisions and measurable results.",
-      cta: "Explore Analytics",
-      ctaLink: "services"
-    },
-    {
       image: carouselImage4,
-      badge: "Future-Ready Technology",
-      title: "Innovate with",
-      highlight: "AI Solutions",
-      description: "Harness the power of artificial intelligence to automate tasks, enhance experiences, and stay ahead of the competition.",
-      cta: "Discover AI",
+      badge: "AI Chatbots & Virtual Assistants",
+      title: "Elevate Customer Experience with",
+      highlight: "Conversational AI",
+      description: "Intelligent chatbots and virtual assistants powered by large language models for 24/7 customer engagement and support.",
+      cta: "Discover Chatbots",
       ctaLink: "services"
     },
     {
       image: carouselImage5,
-      badge: "Your Success is Our Mission",
-      title: "Build Together for",
-      highlight: "Lasting Results",
-      description: "Partner with our experienced team to create solutions tailored to your unique business needs and goals.",
-      cta: "Contact Us",
+      badge: "Data Engineering & Automation",
+      title: "Build the Foundation for",
+      highlight: "AI Success",
+      description: "Robust data pipelines, intelligent automation, and scalable infrastructure that power your AI initiatives.",
+      cta: "Get Started",
       ctaLink: "contact"
     }
   ];
@@ -440,11 +457,11 @@ function HeroSection() {
           <Button 
             size="lg" 
             variant="outline" 
-            onClick={() => scrollToSection("services")}
+            onClick={() => scrollToSection("contact")}
             className="min-w-[200px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
-            data-testid="button-hero-services"
+            data-testid="button-hero-experts"
           >
-            View Our Solutions
+            Talk to Our Experts
           </Button>
         </motion.div>
       </motion.div>
@@ -486,50 +503,50 @@ function HeroSection() {
 function ServicesSection() {
   const services = [
     {
-      icon: Shield,
-      title: "Cybersecurity",
-      subtitle: "Security Solutions",
-      description: "Comprehensive security solutions to protect your organization from evolving cyber threats and ensure compliance.",
-      color: "text-red-500",
-      bgColor: "bg-red-500",
-      bgColorLight: "bg-red-500/10",
-      metric: "99.9%",
-      metricLabel: "Threat Detection",
-      href: "/services/cybersecurity",
+      icon: Zap,
+      title: "AI Consulting & Strategy",
+      subtitle: "Strategic Advisory",
+      description: "Expert guidance on AI adoption, from opportunity assessment to implementation roadmaps aligned with your business objectives.",
+      color: "text-cyan-500",
+      bgColor: "bg-cyan-500",
+      bgColorLight: "bg-cyan-500/10",
+      metric: "40%",
+      metricLabel: "Faster AI Adoption",
+      href: "/services/ai-consulting",
       solutions: [
-        "Security Assessments",
-        "Penetration Testing",
-        "Identity Management",
-        "24/7 SOC Monitoring",
-        "Incident Response",
-        "Compliance Management",
+        "AI Readiness Assessment",
+        "Use Case Prioritization",
+        "ROI Modeling",
+        "Implementation Roadmap",
+        "Change Management",
+        "AI Governance",
       ],
     },
     {
-      icon: BarChart3,
-      title: "Data Analytics",
-      subtitle: "Business Intelligence",
-      description: "Transform raw data into actionable insights that drive growth and operational excellence.",
+      icon: Code,
+      title: "Custom AI Development",
+      subtitle: "AI Software Solutions",
+      description: "End-to-end development of AI-powered applications tailored to your unique business requirements and scale.",
       color: "text-blue-500",
       bgColor: "bg-blue-500",
       bgColorLight: "bg-blue-500/10",
-      metric: "45%",
-      metricLabel: "Faster Decisions",
-      href: "/services/data-analytics",
+      metric: "200+",
+      metricLabel: "AI Projects Delivered",
+      href: "/services/ai-development",
       solutions: [
-        "BI Dashboards",
-        "Predictive Analytics",
-        "Data Warehousing",
-        "ETL Development",
-        "Customer Analytics",
-        "Real-time Processing",
+        "Computer Vision Apps",
+        "NLP Solutions",
+        "Recommendation Engines",
+        "Predictive Systems",
+        "AI-Powered Platforms",
+        "LLM Integration",
       ],
     },
     {
       icon: Bot,
-      title: "AI Chatbot",
+      title: "AI Chatbots & Assistants",
       subtitle: "Conversational AI",
-      description: "Intelligent chatbots that provide instant, accurate responses while reducing support costs.",
+      description: "Intelligent virtual assistants powered by large language models for customer engagement, support, and internal operations.",
       color: "text-purple-500",
       bgColor: "bg-purple-500",
       bgColorLight: "bg-purple-500/10",
@@ -540,29 +557,49 @@ function ServicesSection() {
         "Customer Support Bots",
         "Sales Assistants",
         "Internal Help Desks",
-        "Appointment Scheduling",
-        "Lead Qualification",
-        "Multilingual Support",
+        "Voice Assistants",
+        "Multi-channel Bots",
+        "LLM-Powered Agents",
       ],
     },
     {
-      icon: Code,
-      title: "Software Solutions",
-      subtitle: "Custom Development",
-      description: "End-to-end software development services tailored to your business needs.",
+      icon: BarChart3,
+      title: "Machine Learning & MLOps",
+      subtitle: "Production ML",
+      description: "From model development to production deployment with robust infrastructure for monitoring, versioning, and scaling.",
       color: "text-green-500",
       bgColor: "bg-green-500",
       bgColorLight: "bg-green-500/10",
-      metric: "200+",
-      metricLabel: "Projects Delivered",
-      href: "/services/software-solutions",
+      metric: "99.9%",
+      metricLabel: "Model Reliability",
+      href: "/services/mlops",
       solutions: [
-        "Web Applications",
-        "Mobile Apps",
-        "Enterprise Software",
-        "E-commerce Platforms",
-        "API Development",
-        "Cloud Migration",
+        "Model Development",
+        "MLOps Infrastructure",
+        "Model Monitoring",
+        "A/B Testing",
+        "Feature Stores",
+        "AutoML Pipelines",
+      ],
+    },
+    {
+      icon: Shield,
+      title: "Data Engineering & Automation",
+      subtitle: "AI Infrastructure",
+      description: "Robust data pipelines, intelligent automation, and scalable infrastructure that power your AI initiatives.",
+      color: "text-orange-500",
+      bgColor: "bg-orange-500",
+      bgColorLight: "bg-orange-500/10",
+      metric: "10x",
+      metricLabel: "Data Processing Speed",
+      href: "/services/data-engineering",
+      solutions: [
+        "Data Pipelines",
+        "Vector Databases",
+        "ETL Automation",
+        "Data Lakes",
+        "Real-time Streaming",
+        "Cloud Infrastructure",
       ],
     },
   ];
@@ -572,12 +609,12 @@ function ServicesSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Our Services</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">AI Solutions</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Comprehensive Technology Solutions
+              Enterprise AI Services
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              From security to AI, we offer end-to-end services to help your business thrive in the digital age.
+              End-to-end AI consulting and development services designed for enterprise scalability and measurable business outcomes.
             </p>
           </div>
         </AnimatedSection>
@@ -640,37 +677,59 @@ function ServicesSection() {
 function SolutionsSection() {
   const industries = [
     {
-      title: "Financial Services",
-      subtitle: "Banking, Insurance & FinTech",
-      description: "Digital banking platforms, regulatory compliance tools, and AI-powered fraud detection systems that transform customer experiences while meeting stringent security requirements.",
+      title: "Healthcare",
+      subtitle: "Providers, Payers & Life Sciences",
+      description: "AI-powered diagnostics, clinical decision support, and patient engagement platforms that improve outcomes while ensuring HIPAA compliance.",
       image: appDevImage,
       stats: [
-        { value: "45%", label: "Faster transactions" },
-        { value: "99.9%", label: "System uptime" },
+        { value: "40%", label: "Diagnostic accuracy" },
+        { value: "60%", label: "Reduced wait times" },
       ],
-      cta: "View Financial Solutions",
+      cta: "Healthcare AI Solutions",
     },
     {
-      title: "Healthcare & Life Sciences",
-      subtitle: "Providers, Payers & Pharma",
-      description: "Patient engagement platforms, telehealth solutions, and clinical workflow automation that improve outcomes while ensuring HIPAA compliance and data security.",
+      title: "Finance",
+      subtitle: "Banking, Insurance & FinTech",
+      description: "Fraud detection systems, algorithmic trading, risk assessment models, and regulatory compliance automation powered by machine learning.",
       image: webDesignImage,
       stats: [
-        { value: "60%", label: "Reduced wait times" },
-        { value: "3x", label: "Patient engagement" },
+        { value: "95%", label: "Fraud detection" },
+        { value: "50%", label: "Faster processing" },
       ],
-      cta: "View Healthcare Solutions",
+      cta: "Finance AI Solutions",
     },
     {
-      title: "Retail & E-Commerce",
+      title: "Retail & E-commerce",
       subtitle: "Online & Omnichannel",
-      description: "Unified commerce platforms, inventory management systems, and personalized recommendation engines that drive sales and customer loyalty.",
+      description: "Personalized recommendation engines, demand forecasting, inventory optimization, and conversational commerce solutions.",
       image: aiChatbotImage,
       stats: [
         { value: "35%", label: "Revenue increase" },
-        { value: "50%", label: "Cart conversion" },
+        { value: "25%", label: "Cost reduction" },
       ],
-      cta: "View Retail Solutions",
+      cta: "Retail AI Solutions",
+    },
+    {
+      title: "Manufacturing",
+      subtitle: "Industrial & Production",
+      description: "Predictive maintenance, quality control automation, supply chain optimization, and smart factory solutions powered by AI.",
+      image: officeImage,
+      stats: [
+        { value: "30%", label: "Downtime reduction" },
+        { value: "20%", label: "Efficiency gains" },
+      ],
+      cta: "Manufacturing AI Solutions",
+    },
+    {
+      title: "Logistics & Operations",
+      subtitle: "Supply Chain & Transportation",
+      description: "Route optimization, demand prediction, warehouse automation, and real-time tracking systems enhanced by machine learning.",
+      image: teamImage,
+      stats: [
+        { value: "25%", label: "Cost savings" },
+        { value: "40%", label: "Delivery speed" },
+      ],
+      cta: "Logistics AI Solutions",
     },
   ];
 
@@ -679,12 +738,12 @@ function SolutionsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Industry Solutions</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Industry Use Cases</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Sector-Specific Expertise
+              AI Solutions by Industry
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              Deep industry knowledge combined with technical excellence. We understand the unique challenges and regulations of your sector.
+              Tailored AI implementations that address the unique challenges, regulations, and opportunities of your industry.
             </p>
           </div>
         </AnimatedSection>
@@ -837,26 +896,26 @@ function WhyVanaaSection() {
   const benefits = [
     {
       icon: Shield,
-      title: "Independent & Objective",
-      description: "Unbiased recommendations driven by your success, not vendor partnerships.",
+      title: "Responsible AI Adoption",
+      description: "Ethical AI frameworks that prioritize transparency, fairness, and compliance with industry regulations.",
     },
     {
       icon: Users,
-      title: "Expert Practitioners",
-      description: "Former CxOs and industry veterans who have solved the challenges you face.",
+      title: "Quality Engineering",
+      description: "Production-grade AI solutions built with enterprise security, scalability, and reliability standards.",
     },
     {
       icon: Zap,
-      title: "Accelerated Results",
-      description: "Proven frameworks that reduce time-to-value by up to 40%.",
+      title: "Long-term Partnership",
+      description: "Ongoing support and optimization to ensure your AI investments deliver sustained business value.",
     },
   ];
 
   const stats = [
-    { value: "500+", label: "Enterprise Clients" },
-    { value: "98%", label: "Client Retention" },
-    { value: "50+", label: "Technology Experts" },
-    { value: "10+", label: "Years of Excellence" },
+    { value: "200+", label: "AI Projects Delivered" },
+    { value: "98%", label: "Client Satisfaction" },
+    { value: "50+", label: "AI Specialists" },
+    { value: "15+", label: "Industry Verticals" },
   ];
 
   return (
@@ -864,12 +923,12 @@ function WhyVanaaSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">The vanaaAI Advantage</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Why Choose VANAA AI</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Why Leaders Choose Us
+              Your Trusted AI Partner
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              Information is everywhere. Trusted insights are not. We combine deep expertise with practical experience to deliver results that matter.
+              We combine deep AI expertise with enterprise consulting discipline to deliver responsible, scalable AI solutions that drive real business outcomes.
             </p>
           </div>
         </AnimatedSection>
@@ -941,31 +1000,37 @@ function WhyVanaaSection() {
   );
 }
 
-function TestimonialsSection() {
-  const testimonials = [
+function CaseStudiesSection() {
+  const caseStudies = [
     {
-      quote: "vanaaAI technologies helped us navigate our digital transformation with confidence. Their strategic guidance and execution were instrumental in achieving a 45% improvement in operational efficiency.",
-      author: "Sarah Johnson",
-      role: "Chief Digital Officer",
-      company: "Global Financial Services",
-      outcome: "45% efficiency improvement",
-      avatar: "SJ",
+      industry: "Financial Services",
+      challenge: "A global bank faced millions in annual fraud losses with legacy rule-based detection systems failing to catch sophisticated attacks.",
+      solution: "Deployed real-time ML fraud detection models using ensemble learning and behavioral analytics across 50M+ daily transactions.",
+      outcomes: [
+        { metric: "95%", label: "Fraud Detection Rate" },
+        { metric: "$12M", label: "Annual Savings" },
+        { metric: "60%", label: "False Positive Reduction" },
+      ],
     },
     {
-      quote: "The AI platform they built reduced our customer response time from hours to seconds. Their team's expertise in NLP and enterprise integration was exceptional.",
-      author: "Michael Chen",
-      role: "VP of Technology",
-      company: "Fortune 500 Retailer",
-      outcome: "70% cost reduction",
-      avatar: "MC",
+      industry: "Retail & E-commerce",
+      challenge: "Customer service team overwhelmed with inquiries, leading to long wait times and declining satisfaction scores.",
+      solution: "Implemented AI-powered virtual assistant using GPT-4 with custom fine-tuning for product catalog and order management.",
+      outcomes: [
+        { metric: "80%", label: "Inquiries Automated" },
+        { metric: "3 sec", label: "Avg Response Time" },
+        { metric: "40%", label: "Cost Reduction" },
+      ],
     },
     {
-      quote: "Their maturity assessment revealed gaps we hadn't considered. The roadmap they provided became our blueprint for modernization, delivering ROI within 6 months.",
-      author: "Emily Rodriguez",
-      role: "CTO",
-      company: "Healthcare Technology",
-      outcome: "6-month payback period",
-      avatar: "ER",
+      industry: "Manufacturing",
+      challenge: "Manual quality inspection causing production delays and missing defects, resulting in costly recalls and customer complaints.",
+      solution: "Computer vision system with custom-trained models for real-time defect detection on production lines.",
+      outcomes: [
+        { metric: "99.2%", label: "Defect Detection" },
+        { metric: "75%", label: "Inspection Speed" },
+        { metric: "85%", label: "Recall Reduction" },
+      ],
     },
   ];
 
@@ -974,42 +1039,51 @@ function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <AnimatedSection>
           <div className="text-center mb-16">
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Client Success Stories</span>
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Case Studies</span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-              Delivering Results Today and Tomorrow
+              AI Success Stories
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              See how we've helped enterprise leaders achieve measurable business outcomes through strategic technology partnerships.
+              Real-world AI implementations delivering measurable business outcomes across industries.
             </p>
           </div>
         </AnimatedSection>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <AnimatedSection key={testimonial.author}>
+          {caseStudies.map((study, index) => (
+            <AnimatedSection key={study.industry}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 h-full flex flex-col hover-elevate hover-border-highlight transition-all" data-testid={`card-testimonial-${index}`}>
+                <Card className="p-6 h-full flex flex-col hover-elevate hover-border-highlight transition-all" data-testid={`card-case-study-${index}`}>
                   <div className="flex items-center gap-2 mb-4">
                     <div className="px-3 py-1 bg-primary/10 rounded-full">
-                      <span className="text-xs font-medium text-primary">{testimonial.outcome}</span>
+                      <span className="text-xs font-medium text-primary">{study.industry}</span>
                     </div>
                   </div>
-                  <blockquote className="text-foreground mb-6 flex-1 text-sm leading-relaxed">"{testimonial.quote}"</blockquote>
+                  
+                  <div className="mb-4">
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Challenge</h4>
+                    <p className="text-sm text-foreground">{study.challenge}</p>
+                  </div>
+                  
+                  <div className="mb-6 flex-1">
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">AI Solution</h4>
+                    <p className="text-sm text-muted-foreground">{study.solution}</p>
+                  </div>
+                  
                   <div className="border-t border-border pt-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-sm">
-                        {testimonial.avatar}
-                      </div>
-                      <div>
-                        <div className="font-semibold text-foreground text-sm">{testimonial.author}</div>
-                        <div className="text-xs text-muted-foreground">{testimonial.role}</div>
-                        <div className="text-xs text-primary">{testimonial.company}</div>
-                      </div>
+                    <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Results</h4>
+                    <div className="grid grid-cols-3 gap-2">
+                      {study.outcomes.map((outcome) => (
+                        <div key={outcome.label} className="text-center">
+                          <div className="text-lg font-bold text-primary">{outcome.metric}</div>
+                          <div className="text-xs text-muted-foreground">{outcome.label}</div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </Card>
@@ -1226,10 +1300,11 @@ function ContactSection() {
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                  <SelectItem value="app-development">App Development</SelectItem>
-                                  <SelectItem value="web-design">Web Design</SelectItem>
-                                  <SelectItem value="ai-chatbot">AI Chatbot</SelectItem>
-                                  <SelectItem value="other">Other</SelectItem>
+                                  <SelectItem value="ai-consulting">AI Consulting & Strategy</SelectItem>
+                                  <SelectItem value="ai-development">Custom AI Development</SelectItem>
+                                  <SelectItem value="ai-chatbot">AI Chatbots & Assistants</SelectItem>
+                                  <SelectItem value="mlops">Machine Learning & MLOps</SelectItem>
+                                  <SelectItem value="data-engineering">Data Engineering</SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
@@ -1284,34 +1359,36 @@ function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src={logoImage} alt="vanaaAI" className="w-10 h-10 rounded-md" />
+              <img src={logoImage} alt="VANAA AI" className="w-10 h-10 rounded-md" />
               <div className="flex flex-col leading-tight">
-                <span className="font-bold text-lg">VANAAAI</span>
+                <span className="font-bold text-lg">VANAA AI</span>
                 <span className="text-xs font-medium text-background/70">Technologies</span>
               </div>
             </div>
             <p className="text-background/70 text-sm">
-              Independent, objective, actionable technology solutions for enterprise leaders.
+              Enterprise AI consulting and software solutions that drive measurable business outcomes.
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-sm">Advisory</h4>
+            <h4 className="font-semibold mb-4 text-sm">AI Services</h4>
             <ul className="space-y-2 text-background/70 text-sm">
-              <li>Application Advisory</li>
-              <li>Digital Experience</li>
-              <li>AI & Automation</li>
-              <li>Strategy Consulting</li>
+              <li>AI Consulting & Strategy</li>
+              <li>Custom AI Development</li>
+              <li>AI Chatbots & Assistants</li>
+              <li>Machine Learning & MLOps</li>
+              <li>Data Engineering</li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4 text-sm">Industries</h4>
             <ul className="space-y-2 text-background/70 text-sm">
-              <li>Financial Services</li>
               <li>Healthcare</li>
+              <li>Finance</li>
               <li>Retail & E-Commerce</li>
-              <li>Technology</li>
+              <li>Manufacturing</li>
+              <li>Logistics</li>
             </ul>
           </div>
 
@@ -1319,7 +1396,7 @@ function Footer() {
             <h4 className="font-semibold mb-4 text-sm">Company</h4>
             <ul className="space-y-2 text-background/70 text-sm">
               <li>About Us</li>
-              <li>Client Stories</li>
+              <li>Case Studies</li>
               <li>Careers</li>
               <li>Contact</li>
             </ul>
@@ -1328,7 +1405,7 @@ function Footer() {
 
         <div className="border-t border-background/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-background/60 text-sm">
-            2025 vanaaAI technologies. All rights reserved.
+            2025 VANAA AI Technologies. All rights reserved. | vanaaai.com
           </p>
           <div className="flex items-center gap-6 text-background/60 text-sm">
             <span>Privacy Policy</span>
@@ -1341,17 +1418,88 @@ function Footer() {
   );
 }
 
+function TrustSection() {
+  return (
+    <section className="py-12 bg-card border-y border-border">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="text-center mb-8">
+          <p className="text-muted-foreground text-sm font-medium">
+            Trusted by enterprises and growing organizations worldwide
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-60">
+          <div className="text-2xl font-bold text-muted-foreground">TechCorp</div>
+          <div className="text-2xl font-bold text-muted-foreground">HealthFirst</div>
+          <div className="text-2xl font-bold text-muted-foreground">FinanceHub</div>
+          <div className="text-2xl font-bold text-muted-foreground">RetailMax</div>
+          <div className="text-2xl font-bold text-muted-foreground">LogiTech</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TechStackSection() {
+  const technologies = [
+    { name: "Python", category: "Core Language" },
+    { name: "TensorFlow", category: "ML Framework" },
+    { name: "PyTorch", category: "ML Framework" },
+    { name: "OpenAI", category: "LLM Provider" },
+    { name: "LangChain", category: "LLM Framework" },
+    { name: "Pinecone", category: "Vector Database" },
+    { name: "AWS", category: "Cloud Platform" },
+    { name: "Kubernetes", category: "Orchestration" },
+  ];
+
+  return (
+    <section className="py-24 lg:py-32 bg-card">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <span className="text-primary font-semibold text-sm uppercase tracking-wider">Technology Stack</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+              Enterprise AI Ecosystem
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              We leverage industry-leading AI technologies and cloud-native infrastructure to build scalable, production-ready solutions.
+            </p>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {technologies.map((tech, index) => (
+            <motion.div
+              key={tech.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05, duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <Card className="p-6 text-center hover-elevate">
+                <div className="text-lg font-semibold text-foreground mb-1">{tech.name}</div>
+                <div className="text-xs text-muted-foreground">{tech.category}</div>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main>
         <HeroSection />
+        <TrustSection />
         <ServicesSection />
         <SolutionsSection />
         <ProcessSection />
         <WhyVanaaSection />
-        <TestimonialsSection />
+        <TechStackSection />
+        <CaseStudiesSection />
         <ContactSection />
       </main>
       <Footer />
