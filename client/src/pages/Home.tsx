@@ -32,7 +32,12 @@ import {
   Menu,
   X,
   CheckCircle2,
-  BarChart3
+  BarChart3,
+  Heart,
+  DollarSign,
+  ShoppingCart,
+  Cog,
+  Truck
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -212,14 +217,6 @@ function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <Button 
-              onClick={() => scrollToSection("contact")} 
-              data-testid="button-get-started"
-            >
-              Get Started
-            </Button>
-          </div>
 
           <button
             className="md:hidden p-2"
@@ -293,13 +290,6 @@ function Header() {
                 {item.label}
               </button>
             ))}
-            <Button 
-              onClick={() => scrollToSection("contact")} 
-              className="mt-2"
-              data-testid="button-mobile-get-started"
-            >
-              Get Started
-            </Button>
           </nav>
         </motion.div>
       )}
@@ -421,11 +411,7 @@ function HeroSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          {slides[currentSlide].title}
-          <br />
-          <span className="text-primary-foreground bg-primary px-4 py-1 rounded-md inline-block mt-2">
-            {slides[currentSlide].highlight}
-          </span>
+          {slides[currentSlide].title} {slides[currentSlide].highlight}
         </motion.h1>
 
         <motion.p
@@ -437,33 +423,6 @@ function HeroSection() {
         >
           {slides[currentSlide].description}
         </motion.p>
-
-        <motion.div
-          key={`cta-${currentSlide}`}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Button 
-            size="lg" 
-            onClick={() => scrollToSection(slides[currentSlide].ctaLink)}
-            className="min-w-[200px]"
-            data-testid="button-hero-start"
-          >
-            {slides[currentSlide].cta}
-            <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
-          <Button 
-            size="lg" 
-            variant="outline" 
-            onClick={() => scrollToSection("contact")}
-            className="min-w-[200px] bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
-            data-testid="button-hero-experts"
-          >
-            Talk to Our Experts
-          </Button>
-        </motion.div>
       </motion.div>
 
       <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-20 flex items-center gap-3">
@@ -677,59 +636,59 @@ function ServicesSection() {
 function SolutionsSection() {
   const industries = [
     {
+      icon: Heart,
       title: "Healthcare",
       subtitle: "Providers, Payers & Life Sciences",
       description: "AI-powered diagnostics, clinical decision support, and patient engagement platforms that improve outcomes while ensuring HIPAA compliance.",
-      image: appDevImage,
-      stats: [
-        { value: "40%", label: "Diagnostic accuracy" },
-        { value: "60%", label: "Reduced wait times" },
-      ],
-      cta: "Healthcare AI Solutions",
+      color: "text-red-500",
+      bgColorLight: "bg-red-500/10",
+      metric: "40%",
+      metricLabel: "Diagnostic Accuracy",
+      solutions: ["Clinical Decision Support", "Medical Imaging AI", "Patient Engagement", "Drug Discovery"],
     },
     {
+      icon: DollarSign,
       title: "Finance",
       subtitle: "Banking, Insurance & FinTech",
       description: "Fraud detection systems, algorithmic trading, risk assessment models, and regulatory compliance automation powered by machine learning.",
-      image: webDesignImage,
-      stats: [
-        { value: "95%", label: "Fraud detection" },
-        { value: "50%", label: "Faster processing" },
-      ],
-      cta: "Finance AI Solutions",
+      color: "text-green-500",
+      bgColorLight: "bg-green-500/10",
+      metric: "95%",
+      metricLabel: "Fraud Detection",
+      solutions: ["Fraud Detection", "Risk Assessment", "Algorithmic Trading", "Compliance Automation"],
     },
     {
+      icon: ShoppingCart,
       title: "Retail & E-commerce",
       subtitle: "Online & Omnichannel",
       description: "Personalized recommendation engines, demand forecasting, inventory optimization, and conversational commerce solutions.",
-      image: aiChatbotImage,
-      stats: [
-        { value: "35%", label: "Revenue increase" },
-        { value: "25%", label: "Cost reduction" },
-      ],
-      cta: "Retail AI Solutions",
+      color: "text-purple-500",
+      bgColorLight: "bg-purple-500/10",
+      metric: "35%",
+      metricLabel: "Revenue Increase",
+      solutions: ["Recommendation Engines", "Demand Forecasting", "Inventory Optimization", "Visual Search"],
     },
     {
+      icon: Cog,
       title: "Manufacturing",
       subtitle: "Industrial & Production",
       description: "Predictive maintenance, quality control automation, supply chain optimization, and smart factory solutions powered by AI.",
-      image: officeImage,
-      stats: [
-        { value: "30%", label: "Downtime reduction" },
-        { value: "20%", label: "Efficiency gains" },
-      ],
-      cta: "Manufacturing AI Solutions",
+      color: "text-orange-500",
+      bgColorLight: "bg-orange-500/10",
+      metric: "30%",
+      metricLabel: "Downtime Reduction",
+      solutions: ["Predictive Maintenance", "Quality Control", "Supply Chain AI", "Smart Factory"],
     },
     {
+      icon: Truck,
       title: "Logistics & Operations",
       subtitle: "Supply Chain & Transportation",
       description: "Route optimization, demand prediction, warehouse automation, and real-time tracking systems enhanced by machine learning.",
-      image: teamImage,
-      stats: [
-        { value: "25%", label: "Cost savings" },
-        { value: "40%", label: "Delivery speed" },
-      ],
-      cta: "Logistics AI Solutions",
+      color: "text-blue-500",
+      bgColorLight: "bg-blue-500/10",
+      metric: "25%",
+      metricLabel: "Cost Savings",
+      solutions: ["Route Optimization", "Demand Prediction", "Warehouse Automation", "Fleet Management"],
     },
   ];
 
@@ -748,7 +707,7 @@ function SolutionsSection() {
           </div>
         </AnimatedSection>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {industries.map((industry, index) => (
             <AnimatedSection key={industry.title}>
               <motion.div
@@ -757,33 +716,37 @@ function SolutionsSection() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="overflow-hidden hover-elevate hover-lift group h-full flex flex-col" data-testid={`card-industry-${index}`}>
-                  <div className="relative h-40 overflow-hidden">
-                    <img
-                      src={industry.image}
-                      alt={industry.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <p className="text-xs text-white/80 font-medium">{industry.subtitle}</p>
-                      <h3 className="text-lg font-semibold text-white">{industry.title}</h3>
+                <Card className="p-6 h-full hover-elevate hover-border-highlight group transition-all" data-testid={`card-industry-${index}`}>
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-12 h-12 rounded-lg ${industry.bgColorLight} flex items-center justify-center`}>
+                        <industry.icon className={`w-6 h-6 ${industry.color}`} />
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground font-medium">{industry.subtitle}</p>
+                        <h3 className="text-xl font-semibold text-foreground">{industry.title}</h3>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <span className={`text-2xl font-bold ${industry.color}`}>{industry.metric}</span>
+                      <p className="text-xs text-muted-foreground">{industry.metricLabel}</p>
                     </div>
                   </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <p className="text-muted-foreground text-sm mb-6 flex-1">{industry.description}</p>
-                    <div className="flex gap-6 mb-6 py-4 border-y border-border">
-                      {industry.stats.map((stat) => (
-                        <div key={stat.label}>
-                          <div className="text-xl font-bold text-primary">{stat.value}</div>
-                          <div className="text-xs text-muted-foreground">{stat.label}</div>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="outline" className="w-full" data-testid={`button-solution-${index}`}>
-                      {industry.cta}
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
+                  
+                  <p className="text-muted-foreground mb-4 text-sm">{industry.description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-2 mb-4">
+                    {industry.solutions.map((solution) => (
+                      <div key={solution} className="flex items-center gap-2 text-sm text-foreground">
+                        <Check className={`w-4 h-4 ${industry.color} flex-shrink-0`} />
+                        <span className="truncate">{solution}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+                    Explore Solutions
+                    <ArrowRight className="w-4 h-4" />
                   </div>
                 </Card>
               </motion.div>

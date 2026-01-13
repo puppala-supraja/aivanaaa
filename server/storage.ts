@@ -1,59 +1,45 @@
-import { type User, type InsertUser, type ContactFormData } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-export interface ContactSubmission extends ContactFormData {
-  id: string;
-  createdAt: Date;
-}
+import { type User, type InsertUser, type ContactFormData, type Contact, users, contacts } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  createContactSubmission(data: ContactFormData): Promise<ContactSubmission>;
-  getContactSubmissions(): Promise<ContactSubmission[]>;
+  createContactSubmission(data: ContactFormData): Promise<Contact>;
+  getContactSubmissions(): Promise<Contact[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private contactSubmissions: Map<string, ContactSubmission>;
-
-  constructor() {
-    this.users = new Map();
-    this.contactSubmissions = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async createContactSubmission(data: ContactFormData): Promise<ContactSubmission> {
-    const id = randomUUID();
-    const submission: ContactSubmission = {
-      ...data,
-      id,
-      createdAt: new Date(),
-    };
-    this.contactSubmissions.set(id, submission);
-    return submission;
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
   }
 
-  async getContactSubmissions(): Promise<ContactSubmission[]> {
-    return Array.from(this.contactSubmissions.values());
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(insertUser).returning();
+    return user;
+  }
+
+  async createContactSubmission(data: ContactFormData): Promise<Contact> {
+    const [contact] = await db.insert(contacts).values({
+      name: data.name,
+      email: data.email,
+      company: data.company || null,
+      service: data.service,
+      message: data.message,
+    }).returning();
+    return contact;
+  }
+
+  async getContactSubmissions(): Promise<Contact[]> {
+    return await db.select().from(contacts);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
