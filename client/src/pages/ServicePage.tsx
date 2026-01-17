@@ -320,7 +320,7 @@ function CTASection() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" data-testid="button-schedule-demo">
+            <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground" data-testid="button-schedule-demo">
               Schedule a Demo
             </Button>
           </div>
@@ -339,7 +339,7 @@ function ServiceFooter() {
             2025 vanaaAI technologies. All rights reserved.
           </p>
           <Link href="/">
-            <Button variant="ghost" className="text-background/70 hover:text-background" data-testid="button-back-home">
+            <Button variant="ghost" className="text-background/70" data-testid="button-back-home">
               Back to Home
             </Button>
           </Link>
