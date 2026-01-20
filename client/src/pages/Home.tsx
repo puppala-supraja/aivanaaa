@@ -266,7 +266,6 @@ function Header() {
               </div>
             </div>
             {[
-              { label: "Process", id: "process", description: "Our engagement methodology" },
               { label: "About", id: "about", description: "Why leaders choose us" },
               { label: "Contact", id: "contact", description: "Talk to an expert" },
             ].map((item) => (
@@ -384,7 +383,6 @@ function Header() {
               </div>
             </div>
             {[
-              { label: "Process", id: "process" },
               { label: "About", id: "about" },
               { label: "Contact", id: "contact" },
             ].map((item) => (
@@ -1442,23 +1440,63 @@ function Footer() {
 
           <div>
             <h4 className="font-semibold mb-4 text-sm">AI Services</h4>
-            <ul className="space-y-2 text-background/70 text-sm">
-              <li>AI Consulting & Strategy</li>
-              <li>Custom AI Development</li>
-              <li>AI Chatbots & Assistants</li>
-              <li>Machine Learning & MLOps</li>
-              <li>Data Engineering</li>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/services/ai-consulting" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-ai-consulting">
+                  AI Consulting & Strategy
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/ai-development" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-ai-development">
+                  Custom AI Development
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/ai-chatbot" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-ai-chatbot">
+                  AI Chatbots & Assistants
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/mlops" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-mlops">
+                  Machine Learning & MLOps
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/data-engineering" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-data-engineering">
+                  Data Engineering & Automation
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4 text-sm">Industries</h4>
-            <ul className="space-y-2 text-background/70 text-sm">
-              <li>Healthcare</li>
-              <li>Finance</li>
-              <li>Retail & E-Commerce</li>
-              <li>Manufacturing</li>
-              <li>Logistics</li>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/industries/healthcare" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-healthcare">
+                  Healthcare
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries/finance" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-finance">
+                  Finance
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries/retail-ecommerce" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-retail">
+                  Retail & E-Commerce
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries/manufacturing" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-manufacturing">
+                  Manufacturing
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries/logistics" className="text-background/70 hover-elevate transition-colors" data-testid="link-footer-logistics">
+                  Logistics
+                </Link>
+              </li>
             </ul>
           </div>
 
