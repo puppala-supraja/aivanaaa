@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { 
   ArrowLeft, 
   ArrowRight, 
@@ -590,25 +592,6 @@ function CTASection({ industry }: { industry: typeof industries.healthcare }) {
   );
 }
 
-function IndustryFooter() {
-  return (
-    <footer className="py-8 bg-foreground text-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-background/60 text-sm">
-            2025 vanaaAI technologies. All rights reserved.
-          </p>
-          <Link href="/">
-            <Button variant="ghost" className="text-background/70" data-testid="button-back-home">
-              Back to Home
-            </Button>
-          </Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function IndustryPage() {
   const { industryId } = useParams<{ industryId: string }>();
   const industry = industries[industryId as keyof typeof industries];
@@ -616,6 +599,7 @@ export default function IndustryPage() {
   if (!industry) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
+        <Header />
         <div className="text-center">
           <h1 className="text-2xl font-bold text-foreground mb-4">Industry Not Found</h1>
           <Link href="/">
@@ -628,13 +612,14 @@ export default function IndustryPage() {
   
   return (
     <div className="min-h-screen bg-background">
+      <Header />
       <IndustryHeader industry={industry} />
       <ChallengesSection industry={industry} />
       <SolutionsSection industry={industry} />
       <CaseStudySection industry={industry} />
       <InsightsSection industry={industry} />
       <CTASection industry={industry} />
-      <IndustryFooter />
+      <Footer />
     </div>
   );
 }
